@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Ellie's Ville shop demo</title>
+<meta name="claude:search" content="Website demo for Ellie's Ville, a custom gift shop. Visitors browse 13 gifts with prices, add them to a bag, preview a name on a shirt, tote, tumbler or hat, fill in a request form, or open a WhatsApp chat from a waving cartoon shopkeeper in the corner. It opens on an illustrated villa storefront in blue and fuchsia. Also a gift shop homepage mockup.">
+<meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@600;700&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--blue:#0a78e3;--deep:#0759ad;--pink:#d6167c;--blush:#fff0f7;--sky:#bfe2ff;--ink:#14264a}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:120px}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"League Spartan","Trebuchet MS",sans-serif;font-weight:700;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5.4vw,52px)}h2{font-size:clamp(30px,4vw,42px)}h3{font-size:21px}p{margin:0;max-width:62ch}
+.band{padding:clamp(40px,6vw,76px) max(16px,calc((100vw - 1200px)/2))}
+a{color:var(--deep)}img,svg{max-width:100%;display:block}
+button,.btn{font:700 16px/1 "Nunito Sans",sans-serif;min-height:46px;padding:0 22px;border:0;border-radius:99px;cursor:pointer;background:var(--pink);color:#fff;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+button:hover,.btn:hover{background:#b30f66}.alt{background:#fff;color:var(--deep)}.alt:hover{background:var(--blush)}
+:focus-visible{outline:3px solid var(--deep);outline-offset:3px}
+input,select,textarea{font:16px "Nunito Sans",sans-serif;width:100%;min-height:46px;padding:10px 14px;border:2px solid #b9cfe8;border-radius:12px;background:#fff;color:var(--ink)}label{font-weight:700;display:grid;gap:6px}
+.note{font-size:14px;color:#4a5b7c}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+header{position:sticky;top:0;z-index:5;background:#fff;display:flex;flex-wrap:wrap;align-items:center;gap:0 20px;padding:8px max(16px,calc((100vw - 1200px)/2))}
+header>a{display:flex;align-items:center;gap:10px;font:700 23px "League Spartan",sans-serif;text-decoration:none;color:var(--deep)}header img{width:46px}
+nav{display:flex;gap:4px;margin-left:auto;overflow-x:auto}nav a{flex:none;padding:11px 10px;text-decoration:none;font-weight:700;color:var(--ink)}nav a:hover{color:var(--pink)}
+@media(max-width:820px){nav{order:3;width:calc(100% + 32px);margin:0 -16px;padding:0 6px}#bag{margin-left:auto}}
+.hero{background:linear-gradient(#a9d8ff,#e6f4ff 72%);text-align:center;padding-top:clamp(28px,4vw,46px);overflow:hidden}
+.hero p{margin:12px auto 20px;font-size:18px;padding:0 16px}.hero h1{padding:0 16px}.go{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;padding:0 16px}
+#villa{--h:clamp(390px,42vw,580px);height:var(--h);width:calc(var(--h)*1.9355);max-width:none;margin:22px 0 0 50%;translate:-50% 0;overflow:visible}
+#fly{transform-box:fill-box;transform-origin:50% 60%;animation:come 3.2s cubic-bezier(.3,.7,.3,1) both,flap .32s ease-in-out 10 alternate}
+@keyframes come{from{translate:-620px 160px;rotate:18deg}55%{translate:-190px -50px;rotate:-10deg}to{translate:0;rotate:0deg}}
+@keyframes flap{to{scale:.55 1}}
+.hand{transform-origin:205px 717px;animation:wave .42s ease-in-out .6s 8 alternate both}.lids{opacity:0;animation:blink 5s 2s infinite}
+@keyframes wave{from{transform:rotate(-9deg)}to{transform:rotate(13deg)}}@keyframes blink{0%,95.5%,100%{opacity:0}96.5%,98.5%{opacity:1}}
+#shopkeeper{transition:opacity .35s}.greeting #shopkeeper{opacity:0}
+</style>
+<header><a href="#top"><img src="logo.png" alt="" width="46" height="46">Ellie's Ville</a>
+<nav aria-label="Main"><a href="#shop">Shop</a><a href="#personalize">Personalize</a><a href="#services">Services</a><a href="#gallery">Gallery</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+<button id="bag" aria-haspopup="dialog">Bag (<span id="n">0</span>)</button></header>
+
+<main id="top"><section class="hero"><h1>Gifts made just for them</h1><p>Personalized pieces and ready-to-give packages from Ellie's Ville.</p>
+<div class="go"><a class="btn" href="#shop">Shop gifts</a><a class="btn alt" href="#personalize">Personalize one</a></div>
+<svg id="villa" viewBox="0 0 1200 620" preserveAspectRatio="xMidYMax slice" role="img" aria-label="A white villa gift shop with a blue roof, striped awnings, gifts in arched windows, fuchsia flowers and the shopkeeper waving from the door">
+<defs>
+<symbol id="tee" viewBox="0 0 200 200"><path d="M70 28 22 56l18 40 20-9v87h80V87l20 9 18-40-48-28q-30 26-60 0z" fill="var(--c)"/><path d="M140 87v87h-18q8-50 6-104z" fill="#14264a" opacity=".13"/><path d="M70 28q30 26 60 0l-7-3q-23 16-46 0z" fill="#14264a" opacity=".22"/></symbol>
+<symbol id="tote" viewBox="0 0 200 200"><path d="M70 72V48a30 30 0 0 1 60 0v24" fill="none" stroke="#14264a" stroke-width="8" opacity=".55"/><path d="M42 66h116l10 112H32z" fill="var(--c)"/><path d="M138 66h20l10 112h-28z" fill="#14264a" opacity=".13"/></symbol>
+<symbol id="tumbler" viewBox="0 0 200 200"><path d="M112 8 104 46" stroke="#d6167c" stroke-width="7"/><path d="M58 48h84l-12 130H70z" fill="var(--c)"/><path d="M122 48h20l-12 130h-18z" fill="#14264a" opacity=".14"/><rect x="52" y="38" width="96" height="15" rx="6" fill="#14264a"/></symbol>
+<symbol id="box" viewBox="0 0 200 200"><path d="M100 58Q58 8 46 40q-4 18 54 18Q142 8 154 40q4 18-54 18z" fill="none" stroke="#fff" stroke-width="15"/><path d="M100 58Q58 8 46 40q-4 18 54 18Q142 8 154 40q4 18-54 18z" fill="none" stroke="#d6167c" stroke-width="10"/><path d="M34 88h132v88H34z" fill="var(--c)"/><path d="M26 58h148v32H26z" fill="var(--c)"/><path d="M26 86h148v7H26zM140 93h26v83h-26z" fill="#14264a" opacity=".13"/><path d="M90 58h20v118H90z" fill="#d6167c"/></symbol>
+<symbol id="slate" viewBox="0 0 200 200"><path d="M24 44l10-8 14 5 20-7 24 6 22-6 24 5 20-6 18 9 2 26-5 22 6 24-4 24 4 20-12 12-20-4-22 6-26-5-24 5-22-6-18 4-12-12 5-22-6-24 6-24z" fill="#46536e"/><path d="M42 54h116v84H42z" fill="var(--c)"/><circle cx="132" cy="76" r="11" fill="#ffd35c"/><path d="M42 138v-22l30-28 28 28 20-16 38 32v6z" fill="#fff" opacity=".85"/><path d="M58 164l14-16h56l14 16z" fill="#14264a"/></symbol>
+<symbol id="fresh" viewBox="0 0 200 200"><path d="M100 8v46" stroke="#14264a" stroke-width="5"/><circle cx="100" cy="52" r="8" fill="none" stroke="#14264a" stroke-width="5"/><path d="M100 188C30 140 36 78 72 72q20-2 28 18 8-20 28-18c36 6 42 68-28 116z" fill="var(--c)"/><path d="M128 72c36 6 42 68-28 116 34-40 44-76 28-116z" fill="#14264a" opacity=".13"/><path d="M66 112q12-12 24 0t24 0 20 0" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/></symbol>
+<symbol id="puzzle" viewBox="0 0 200 200"><path d="M28 28h68v22a15 15 0 1 0 0 28v18H76a15 15 0 1 1-28 0H28z" fill="#ffd35c"/><path d="M104 28h68v68h-20a15 15 0 1 1-28 0h-20V78a15 15 0 1 0 0-28z" fill="#8cc8ff"/><path d="M28 104h22a15 15 0 1 0 28 0h18v20a15 15 0 1 1 0 28v20H28z" fill="#0a78e3"/><path d="M104 104h22a15 15 0 1 0 28 0h18v68h-68v-20a15 15 0 1 0 0-28z" fill="var(--c)"/></symbol>
+<symbol id="coaster" viewBox="0 0 200 200"><circle cx="122" cy="118" r="62" fill="#14264a" opacity=".15"/><circle cx="118" cy="110" r="62" fill="#8cc8ff"/><circle cx="84" cy="88" r="62" fill="#fff"/><circle cx="82" cy="84" r="62" fill="var(--c)"/><circle cx="82" cy="84" r="50" fill="none" stroke="#fff" stroke-width="4"/><path d="M82 116C46 92 52 62 68 60q10 0 14 11 4-11 14-11c16 2 22 32-14 56z" fill="#fff"/></symbol>
+<symbol id="pad" viewBox="0 0 200 200"><rect x="14" y="44" width="172" height="124" rx="14" fill="#14264a"/><rect x="14" y="38" width="172" height="124" rx="14" fill="var(--c)"/><path d="M14 126q44-40 86-14t86-20v56a14 14 0 0 1-14 14H28a14 14 0 0 1-14-14z" fill="#fff" opacity=".3"/><rect x="116" y="74" width="46" height="70" rx="23" fill="#fff"/><path d="M139 74v28M116 104h46" stroke="#14264a" stroke-width="3" opacity=".35"/></symbol>
+<symbol id="magnet" viewBox="0 0 200 200"><g transform="rotate(-9 76 80)"><rect x="24" y="32" width="96" height="96" rx="10" fill="var(--c)"/><path d="M72 108C40 88 46 62 60 60q8 0 12 10 4-10 12-10c14 2 20 28-12 48z" fill="#fff"/></g><g transform="rotate(10 134 134)"><circle cx="134" cy="132" r="44" fill="#ffd35c"/><circle cx="134" cy="132" r="33" fill="#fff"/><path d="M116 134q18 24 36 0" fill="none" stroke="#14264a" stroke-width="5" stroke-linecap="round"/><circle cx="123" cy="122" r="4" fill="#14264a"/><circle cx="145" cy="122" r="4" fill="#14264a"/></g></symbol>
+<symbol id="tumbler30" viewBox="0 0 200 200"><path d="M112 6 105 40" stroke="#d6167c" stroke-width="7"/><path d="M138 66h26a10 10 0 0 1 10 11l-5 48a12 12 0 0 1-12 11h-23" fill="none" stroke="var(--c)" stroke-width="13"/><path d="M42 46h104l-7 78-11 8-4 56H64l-4-56-11-8z" fill="var(--c)"/><path d="M124 46h22l-7 78-11 8-4 56h-18z" fill="#14264a" opacity=".13"/><rect x="35" y="33" width="118" height="17" rx="7" fill="#14264a"/></symbol>
+<symbol id="key" viewBox="0 0 200 200"><circle cx="68" cy="42" r="27" fill="none" stroke="#7d8ba5" stroke-width="8"/><path d="M86 62l14 20" stroke="#7d8ba5" stroke-width="8"/><g transform="rotate(-14 118 130)"><rect x="80" y="82" width="78" height="100" rx="16" fill="var(--c)"/><path d="M136 82h6a16 16 0 0 1 16 16v68a16 16 0 0 1-16 16h-12q12-50 6-100z" fill="#14264a" opacity=".13"/><circle cx="119" cy="97" r="6" fill="#fff"/><path d="M119 164c-32-20-26-44-12-46q8 0 12 10 4-10 12-10c14 2 20 26-12 46z" fill="#fff"/></g></symbol>
+<symbol id="wallet" viewBox="0 0 200 200"><path d="M34 46h118v24H34z" fill="#8cc8ff"/><path d="M44 36h100v30H44z" fill="#ffd35c"/><rect x="20" y="54" width="154" height="112" rx="14" fill="var(--c)"/><path d="M20 140h154v12a14 14 0 0 1-14 14H34a14 14 0 0 1-14-14z" fill="#14264a" opacity=".13"/><path d="M30 66h134v90H30z" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="7 6" opacity=".6"/><path d="M130 90h54v40h-54a20 20 0 0 1 0-40z" fill="#14264a"/><circle cx="136" cy="110" r="7" fill="#ffd35c"/></symbol>
+<symbol id="hat" viewBox="0 0 200 200"><path d="M34 128q-4-86 70-86 66 0 66 80-70 28-136 6z" fill="var(--c)"/><path d="M130 46q40 16 40 76-20 8-40 11 14-44 0-87z" fill="#14264a" opacity=".13"/><path d="M104 42q-34 30-34 94" fill="none" stroke="#14264a" stroke-width="3" opacity=".2"/><circle cx="104" cy="41" r="7" fill="#14264a"/><path d="M34 126q66 24 136-5 24 16 20 32-70-18-130-2-26 0-26-25z" fill="#14264a"/></symbol>
+<symbol id="pouch" viewBox="0 0 200 200"><path d="M58 64V44a28 28 0 0 1 56 0v20" fill="none" stroke="#14264a" stroke-width="8" opacity=".55"/><path d="M30 58h112l10 112H20z" fill="var(--c)"/><path d="M122 58h20l10 112h-28z" fill="#14264a" opacity=".13"/><path d="M104 118h80l6 58h-90z" fill="#d6167c"/><path d="M102 118h84v12h-84z" fill="#14264a"/><circle cx="178" cy="124" r="5" fill="#ffd35c"/></symbol>
+<pattern id="str" width="40" height="80" patternUnits="userSpaceOnUse"><path fill="#fff" d="M0 0h40v80H0z"/><path fill="#d6167c" d="M0 0h20v80H0z"/></pattern>
+<pattern id="tile" width="26" height="18" patternUnits="userSpaceOnUse"><path fill="#0a78e3" d="M0 0h26v18H0z"/><path d="M0 4a13 13 0 0 0 26 0" fill="none" stroke="#0759ad" stroke-width="3"/></pattern>
+<linearGradient id="glow" x2="0" y2="1"><stop stop-color="#ffe9b8"/><stop offset="1" stop-color="#ffd0e2"/></linearGradient>
+</defs>
+<path d="M-1500 470Q-700 300 0 450Q170 330 380 430T780 400t420 40q600-120 1500 0v180H-1500z" fill="#c4e5f5"/><path d="M-1500 480q800 60 1500 20 220-70 460-20t740-10q700-60 1500 20v130H-1500z" fill="#9fd4c0"/>
+<g id="palms"></g>
+<path d="M-1500 556h4200v66H-1500z" fill="#f9d3e4"/><path d="M500 556h200l90 64H410z" fill="#fff0f7"/>
+<g><path d="M150 230h320v328H150zM730 230h320v328H730z" fill="#fffafc"/><path d="M430 230h40v328h-40zM1010 230h40v328h-40z" fill="#f3d9e6"/><path d="M165 176h300v58H122zM735 176h300l43 58H735z" fill="url(#tile)"/><path d="M122 234h356v10H122zM722 234h356v10H722z" fill="#0759ad"/></g>
+<path d="M440 150h320v408H440z" fill="#fff"/><path d="M722 150h38v408h-38z" fill="#f3d9e6"/><path d="M600 14 806 158H394z" fill="url(#tile)"/><path d="M600 54 722 150v20H478v-20z" fill="#fff"/><path d="M394 156h100v12H394zM706 156h100v12H706z" fill="#0759ad"/>
+<circle cx="604" cy="198" r="89" fill="#e8c3d5"/><circle cx="600" cy="192" r="88" fill="#fff"/><image href="logo.png" x="514" y="106" width="172" height="172"/>
+<g id="win"></g>
+<path d="M526 558V436a74 74 0 0 1 148 0v122z" fill="#0759ad"/><path d="M538 558V436a62 62 0 0 1 124 0v122z" fill="url(#glow)"/><path d="M538 558V436q0-26 18-44v166zM662 558V436q0-26-18-44v166z" fill="#0a78e3"/><clipPath id="arch"><path d="M538 558V436a62 62 0 0 1 124 0v122z"/></clipPath><g clip-path="url(#arch)"><svg id="shopkeeper" class="lisa" x="535" y="391" width="130" height="130" viewBox="0 0 1250 1250"></svg></g><path d="M538 506h124v52H538z" fill="#0a78e3"/><path d="M532 499h136v10H532z" fill="#fff"/><path d="M550 518h46v30h-46zM604 518h46v30h-46z" fill="#0759ad"/><path d="M510 556h180v12H510zM494 568h212v13H494z" fill="#fff"/><path d="M494 579h212v5H494z" fill="#e8b4cd"/>
+<g id="awn"></g><g id="flo"></g>
+<image id="fly" href="mark.png" x="772" y="8" width="126" height="97"/>
+</svg></section>
+
+<style>
+.top{display:flex;flex-wrap:wrap;gap:16px;align-items:end;justify-content:space-between;margin-bottom:24px}.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{background:var(--blush);color:var(--ink);padding:0 16px}.chips [aria-pressed=true]{background:var(--deep);color:#fff}
+#grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:32px 18px}#grid article{display:grid;grid-template-rows:auto auto auto 1fr auto;align-content:start}#grid svg{width:100%;height:auto;border-radius:20px;padding:10%}
+#grid h3{margin:14px 0 2px;font-size:20px}#grid b{font-size:18px;margin:6px 0 12px}#grid .alt{background:var(--blush)}#grid .alt:hover{background:#ffdcec}#grid button,#grid .btn{padding:0 10px}
+@media(max-width:1020px){#grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:640px){#grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 12px}#grid article:nth-child(15){grid-column:span 2;grid-template:auto auto 1fr auto/110px 1fr;gap:0 16px}#grid article:nth-child(15) svg{grid-row:1/5}#grid article:nth-child(15) h3{margin-top:0}}
+</style>
+<section class="band" id="shop"><div class="top"><div><h2>Shop gifts</h2><p class="note" style="margin-top:8px">One standard price per item, in Guyana dollars. Drawings stand in until the product photos arrive.</p></div><div class="chips" id="cats"></div></div><div id="grid"></div></section>
+
+<style>
+#personalize{background:var(--deep);color:#fff;display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(24px,5vw,64px);align-items:center}
+#stage{background:var(--sky);border-radius:28px;width:100%;height:auto}#personalize form{display:grid;gap:18px}#personalize p{color:#e3f0ff}
+fieldset{border:0;padding:0;margin:0}legend{font-weight:700;margin-bottom:8px;padding:0}#items button{background:#fff;color:var(--ink)}#items [aria-pressed=true]{background:var(--pink);color:#fff}
+#cols button{width:46px;padding:0;border:4px solid var(--deep);box-shadow:0 0 0 2px #ffffff80}#cols [aria-pressed=true]{box-shadow:0 0 0 4px #fff}
+@media(max-width:760px){#personalize{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="personalize"><svg id="stage" viewBox="0 0 400 360" role="img" aria-label="Live preview of your personalized gift"></svg>
+<form id="pf"><div><h2>Put their name on it</h2><p style="margin-top:10px">Choose a gift, pick a color and type a name to see it.</p></div>
+<fieldset><legend>Gift</legend><div class="chips" id="items"></div></fieldset><fieldset><legend>Color</legend><div class="chips" id="cols"></div></fieldset>
+<label for="nm">Name or short message<input id="nm" maxlength="12" value="Ellie" autocomplete="off"></label><button>Add to bag</button></form></section>
+
+<style>
+#sv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:28px;gap:20px}#sv div{border-radius:200px 200px 24px 24px;padding:44px 26px 32px;text-align:center;background:#fff}#sv svg{width:120px;height:120px;margin:0 auto 14px}#sv p{margin:8px auto 0}
+@media(max-width:760px){#sv{grid-template-columns:minmax(0,1fr)}#sv div{border-radius:24px;display:grid;grid-template-columns:84px 1fr;gap:0 16px;text-align:left;padding:18px}#sv svg{width:84px;height:84px;grid-row:1/3;margin:0}#sv h3{align-self:end}}
+#gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(130px,17vw,220px);gap:12px;margin-top:24px}#gal svg{width:100%;height:100%;border-radius:18px;padding:6%}#gal svg:first-child{grid-area:span 2/span 2}#gal svg:nth-child(4){grid-column:span 2}
+@media(max-width:600px){#gal{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#about{background:var(--pink);color:#fff;display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(24px,5vw,64px);align-items:center}#about p{margin-top:14px;font-size:17px}
+#vid{background:var(--sky);border-radius:28px;aspect-ratio:16/9;display:grid;place-content:center;justify-items:center;gap:10px;color:var(--ink);font-weight:700;text-align:center;padding:12px}#vid img{width:min(46%,190px)}
+@media(max-width:760px){#about{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="services" style="background:var(--blush)"><h2>What we make</h2><div id="sv">
+<div><svg style="--c:#8cc8ff"><use href="#slate"/></svg><h3>Custom gifts</h3><p>Names and messages added to everyday favorites.</p></div>
+<div><svg style="--c:#8cc8ff"><use href="#box"/></svg><h3>Gift packages</h3><p>Pieces picked to go together, wrapped and ready.</p></div>
+<div><svg style="--c:#ffd35c"><use href="#tote"/></svg><h3>Shop favorites</h3><p>Ready-made gifts for when you need one soon.</p></div></div></section>
+<section class="band" id="gallery"><h2>From the shop</h2><p class="note" style="margin-top:8px">Sample artwork. Photos of real orders go here.</p><div id="gal"></div></section>
+<section class="band" id="about"><div><h2>Welcome to the Ville</h2><p>Ellie's Ville is a gift shop for every age. We customize products, sell ready-made items and put together gift packages.</p><p>Tell us who it's for, and we'll help you make it theirs.</p></div><div id="vid"><img src="mark.png" alt="">Animated shop video goes here</div></section>
+
+<style>
+#contact{display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(28px,5vw,64px)}#contact form{display:grid;grid-template-columns:1fr 1fr;gap:16px}#contact .w{grid-column:1/-1}
+dl{margin:22px 0 0;display:grid;gap:14px}dt{font-weight:700}dd{margin:0;overflow-wrap:anywhere}
+@media(max-width:760px){#contact{grid-template-columns:minmax(0,1fr)}}@media(max-width:480px){#contact form{grid-template-columns:minmax(0,1fr)}}
+footer{background:var(--ink);color:#fff;display:grid;grid-template-columns:auto 1fr minmax(0,380px);gap:28px;align-items:center}footer img{width:120px;background:#fff;border-radius:50%}footer form{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:end}footer .note{color:#c9d6ee}
+@media(max-width:820px){footer{grid-template-columns:minmax(0,1fr)}}
+dialog{border:0;padding:24px;width:min(420px,100vw);max-width:none;height:100dvh;max-height:none;margin:0 0 0 auto;color:var(--ink)}dialog::backdrop{background:#14264a99}
+#list{list-style:none;padding:0;margin:20px 0}#list li{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid #d7e3f2;overflow-wrap:anywhere}#list svg{width:64px;height:64px}#list button{background:none;color:var(--deep);padding:0 8px;text-decoration:underline}
+#toast{position:fixed;left:50%;bottom:20px;translate:-50% 0;background:var(--ink);color:#fff;border-radius:99px;padding:12px 22px;font-weight:700;z-index:9;width:max-content;max-width:calc(100vw - 32px)}#toast:empty{display:none}
+</style>
+<section class="band" id="contact"><div><h2>Ask for something special</h2><p style="margin-top:12px">Share the occasion, the person and any ideas you have.</p><dl><div><dt>Phone</dt><dd><a href="tel:+5926497207">592-649-7207</a></dd></div><div><dt>WhatsApp</dt><dd><a href="https://wa.me/5926497207?text=Hi%20Ellie%27s%20Ville%21%20I%27d%20like%20help%20choosing%20a%20gift." target="_blank" rel="noopener">592-649-7207</a><br>We reply 8am to 4pm</dd></div><div><dt>Email</dt><dd><a href="mailto:elliesville@gmail.com">elliesville@gmail.com</a></dd></div><div><dt>TikTok</dt><dd><a href="https://www.tiktok.com/@ellies.ville">@ellies.ville</a></dd></div><div><dt>Ways to pay</dt><dd>MMG, bank transfer or cash</dd></div></dl></div>
+<form id="cf"><label for="cn">Your name<input id="cn" required autocomplete="name"></label><label for="cp">Phone<input id="cp" type="tel" required autocomplete="tel"></label>
+<label class="w" for="ct">I'd like to<select id="ct"><option>Order a custom gift</option><option>Order a gift package</option><option>Book a time to talk</option><option>Ask a question</option></select></label>
+<label class="w" for="cm">Tell us about it<textarea id="cm" rows="5" required></textarea></label><button class="w">Send request</button><p class="note w">This is a demo, so messages aren't sent yet.</p></form></section></main>
+<footer class="band"><img src="logo.png" alt="Ellie's Ville, custom creations and more"><div><h3>Ellie's Ville</h3><p class="note">Custom creations and more. Website demo by RT.Animation.</p></div><form id="ef"><label for="em">Get new gift ideas by email<input id="em" type="email" required placeholder="you@example.com"></label><button>Sign up</button></form></footer>
+<dialog id="dlg" aria-labelledby="bt"><div class="top" style="margin:0;align-items:center"><h2 id="bt">Your bag</h2><button id="x" class="alt">Close</button></div><ul id="list"></ul><p id="tot" style="font-weight:700;font-size:20px;margin-bottom:16px"></p><button id="chk" style="width:100%">Check out</button><p class="note" style="margin-top:12px">Pay by MMG, bank transfer or cash. Prices in Guyana dollars.</p></dialog>
+<style>
+#greet{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:6;display:grid;justify-items:end;gap:14px;pointer-events:none}#greet>*{pointer-events:auto}
+#hi{position:relative;width:min(300px,calc(100vw - 32px));background:#fff;border-radius:22px;padding:18px;box-shadow:0 10px 34px #14264a47;display:grid;gap:8px;transform-origin:calc(100% - 34px) 100%;animation:pop .4s cubic-bezier(.3,1.5,.5,1)}#hi[hidden]{display:none}#hi .lisa{width:178px;height:138px;margin:-156px auto 8px;overflow:hidden}@media(max-width:600px){#hi .lisa{width:138px;height:107px;margin-top:-125px}}
+#hi::after{content:"";position:absolute;right:26px;bottom:-9px;width:20px;height:20px;background:#fff;rotate:45deg;border-radius:4px}
+#hi p{font:700 20px/1.15 "League Spartan","Trebuchet MS",sans-serif;padding-right:36px;margin-bottom:6px}#hi .alt{background:var(--blush)}#hi .alt:hover{background:#ffdcec}
+#hx{position:absolute;right:6px;top:6px;width:44px;min-height:44px;padding:0;background:none;color:var(--ink);font-size:24px}#hx:hover{background:var(--blush)}
+#fab{width:68px;height:68px;padding:0;background:#fff;border:3px solid var(--pink);box-shadow:0 6px 20px #14264a40}#fab:hover{background:var(--blush)}#fab{overflow:hidden;background:var(--sky)}#fab:hover{background:#a9d8ff}#fab svg{width:100%;height:100%}#fab .hand{animation:none}
+@keyframes pop{from{scale:.6;opacity:0}}footer.band{padding-bottom:104px}#toast{bottom:98px}
+</style>
+<aside id="greet" aria-label="Welcome and chat"><div id="hi" hidden><button id="hx" aria-label="Close greeting">&times;</button><svg class="lisa" viewBox="0 0 1250 969" role="img" aria-label="Cartoon shopkeeper waving and holding a gift"></svg><p>Welcome to Ellie's Ville! Looking for a gift?</p><a class="btn" href="#shop">Shop gifts</a><a class="btn alt" href="#personalize">Personalize one</a><a class="btn alt" href="https://wa.me/5926497207?text=Hi%20Ellie%27s%20Ville%21%20I%27d%20like%20help%20choosing%20a%20gift." target="_blank" rel="noopener">Chat on WhatsApp</a><span class="note" style="text-align:center">We reply 8am to 4pm</span></div>
+<button id="fab" aria-label="Open greeting and chat" aria-expanded="false" aria-controls="hi"><svg class="lisa" viewBox="345 30 640 640" aria-hidden="true"></svg></button></aside>
+<div id="toast" role="status"></div>
+<script>{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),gy=n=>'GY$'+n.toLocaleString('en-US');
+const B='#0a78e3',P='#d6167c',Y='#ffd35c',L='#8cc8ff',W='#ffffff';
+const PK='#ffe0ee',SK='#d5ecff',YL='#fff0c9',HD='Home and desk',DW='Drinkware',WC='Wear and carry';
+// art, name, group, price in GYD (0 = ask), color, background, detail
+const G=[['slate','Photo slate',HD,3000,L,PK],['tee','T-shirt',WC,5000,P,SK],['tumbler','20oz tumbler',DW,4500,B,YL],['tumbler30','30oz tumbler',DW,6000,P,SK],['pouch','Tote with pouch',WC,3500,B,PK],['hat','Hat',WC,2500,B,YL],['wallet','Wallet',WC,3500,P,SK],['key','Keychain',WC,1000,B,PK,'Double-sided'],['puzzle','Puzzle',HD,2000,P,YL],['pad','Mousepad',HD,1600,B,PK],['coaster','Coasters',HD,800,P,SK],['magnet','Fridge magnet',HD,700,P,YL],['fresh','Air freshener',HD,600,P,SK],['box','Gift package',"Packages",0,L,PK,'Made to order'],['tote','Something else?','Custom',0,Y,SK,'Tell us your idea']];
+const art=(id,c,bg)=>`<svg viewBox="0 0 200 200" aria-hidden="true" style="--c:${c};background:${bg||'none'}"><use href="#${id}"/></svg>`;
+// villa
+$('win').innerHTML=[180,780].map((x,k)=>`<path d="M${x} 540V390a120 100 0 0 1 240 0v150z" fill="#0759ad"/><path d="M${x+12} 528V390a108 88 0 0 1 216 0v138z" fill="url(#glow)"/><path d="M${x+12} 440h216v9H${x+12}zM${x-8} 536h256v14H${x-8}z" fill="#fff"/>`+(k?[['pouch',P],['hat',B],['coaster',P],['box',L],['tee',B],['tumbler',P]]:[['tumbler30',P],['puzzle',P],['tote',Y],['tee',P],['box',Y],['wallet',B]]).map(([i,c],j)=>`<use href="#${i}" x="${x+20+j%3*68}" y="${j<3?374:456}" width="${j<3?66:72}" height="${j<3?66:72}" style="--c:${c}"/>`).join('')).join('');
+$('awn').innerHTML=[[150,300,284],[490,220,306],[750,300,284]].map(([x,w,y])=>{let s='';for(let i=0;i<w/20;i++)s+=`<path d="M${x+i*20} ${y+42}h20v6a10 10 0 0 1-20 0z" fill="${i%2?'#fff':P}"/>`;return`<path d="M${x+12} ${y+54}h${w-24}v12H${x+12}z" fill="#14264a" opacity=".12"/><g transform="translate(${x} 0)"><path d="M10 ${y}h${w-20}l10 43H0z" fill="url(#str)"/></g>${s}`}).join('');
+let r=7;const R=()=>(r=r*16807%2147483647)/2147483647;
+const cl=(x,y,w,h,n)=>{let s='';for(let i=0;i<n;i++){const a=R()*6.28,d=Math.sqrt(R()),l=i<n*.35;s+=`<circle cx="${(x+Math.cos(a)*d*w).toFixed(1)}" cy="${(y+Math.sin(a)*d*h).toFixed(1)}" r="${(l?9:5+R()*5).toFixed(1)}" fill="${l?'#2f8f6b':[P,'#ef4fa3','#ff8cc4'][i%3]}"/>`}return s};
+$('flo').innerHTML=cl(462,250,26,62,70)+cl(446,340,18,70,50)+cl(742,250,26,62,70)+cl(756,340,18,70,50)+cl(150,300,24,80,60)+cl(1052,300,24,80,60)+[486,714,130,1072].map(x=>`<path d="M${x-26} 540h52l-8 46h-36z" fill="${B}"/><path d="M${x+8} 540h18l-8 46h-14z" fill="#0759ad"/>`+cl(x,518,34,26,42)).join('');
+$('palms').innerHTML=[[70,250,1],[1130,230,-1],[350,120,1]].map(([x,y,d])=>`<path d="M${x} ${y}q${d*22} 150 0 320h18q${d*20}-170-8-320z" fill="#b98a72"/>`+[-160,-125,-85,-50,-15,20,195].map((a,i)=>`<path transform="translate(${x+4} ${y+4}) rotate(${a})" d="M0 0Q55-34 118 12 60 2 0 0z" fill="${i%2?'#2f8f6b':'#44a87f'}"/>`).join('')).join('');
+// shopkeeper: body, blink layer and waving hand
+for(const s of document.querySelectorAll('.lisa'))s.innerHTML='<image href="lisa-body.webp" width="1250" height="1250"/><image class="lids" href="lisa-blink.webp" x="600" y="300" width="300" height="150"/><g class="hand"><image href="lisa-hand.webp" y="400" width="400" height="400"/></g>';
+// shop
+let cat='All',bag=[],it='tee',col=0;const C=[[B,'Blue',W],[P,'Fuchsia',W],[Y,'Yellow','#14264a'],[W,'White',P]];
+const press=(el,a,cur,f)=>{el.innerHTML=a.map(([v,t,s])=>`<button type="button" data-v="${v}" aria-pressed="${v==cur}" ${s||''}>${t}</button>`).join('');el.onclick=e=>{const b=e.target.closest('button');if(b){for(const o of el.children)o.setAttribute('aria-pressed',o===b);f(b.dataset.v)}}};
+const grid=()=>$('grid').innerHTML=G.map((g,i)=>cat!='All'&&g[2]!=cat?'':`<article>${art(g[0],g[4],g[5])}<h3>${g[1]}</h3><span class="note">${g[6]||g[2]}</span><b>${g[3]?gy(g[3]):'Price on request'}</b>${g[3]?`<button data-i="${i}" aria-label="Add ${g[1]} to bag">Add to bag</button>`:'<a class="btn alt" href="#contact">Ask us</a>'}</article>`).join('');
+press($('cats'),['All',HD,DW,WC].map(c=>[c,c]),cat,v=>{cat=v;grid()});grid();
+let tm;const say=t=>{$('toast').textContent=t;clearTimeout(tm);tm=setTimeout(()=>$('toast').textContent='',2600)};
+const draw=()=>{$('n').textContent=bag.length;$('list').innerHTML=bag.map((b,i)=>`<li>${art(b.id,b.c)}<span><b>${esc(b.t)}</b>${b.m?`<br>“${esc(b.m)}”`:''}<br>${gy(b.p)}</span><button data-i="${i}" aria-label="Remove ${esc(b.t)}">Remove</button></li>`).join('')||'<li style="display:block">Your bag is empty. Add a gift to get started.</li>';$('tot').textContent=bag.length?'Total '+gy(bag.reduce((s,b)=>s+b.p,0)):'';$('chk').disabled=!bag.length;$('chk').style.opacity=bag.length?1:.45;save()};
+const add=b=>{bag.push(b);draw();say(b.t+' added to your bag')};
+$('grid').onclick=e=>{const i=e.target.dataset.i;if(i){const g=G[i];add({id:g[0],t:g[1],p:g[3],c:g[4]})}};
+$('list').onclick=e=>{const i=e.target.dataset.i;if(i){bag.splice(i,1);draw()}};
+$('bag').onclick=()=>$('dlg').showModal();$('x').onclick=()=>$('dlg').close();$('dlg').onclick=e=>{if(e.target===$('dlg'))$('dlg').close()};
+$('chk').onclick=()=>{$('dlg').close();say('Checkout opens here on the real site')};
+// personalizer
+const I={tee:['T-shirt',200,190,100],tumbler:['20oz tumbler',199,205,78],pouch:['Tote',171,196,118],hat:['Hat',200,176,105]};
+const stage=()=>{const t=$('nm').value.trim(),[,x,y,w]=I[it],s=Math.min(46,w/Math.max(t.length,2)*1.75);$('stage').innerHTML=`<ellipse cx="200" cy="322" rx="135" ry="14" fill="#14264a" opacity=".14"/><use href="#${it}" x="50" y="25" width="300" height="300" style="--c:${C[col][0]}"/><text x="${x}" y="${y}" text-anchor="middle" font-family="League Spartan,sans-serif" font-weight="700" font-size="${s}" fill="${C[col][2]}"></text>`;$('stage').lastChild.textContent=t;save()};
+const picks=()=>{press($('items'),Object.keys(I).map(k=>[k,I[k][0]]),it,v=>{it=v;stage()});press($('cols'),C.map((c,i)=>[i,'',`aria-label="${c[1]}" style="background:${c[0]}"`]),col,v=>{col=+v;stage()})};
+$('nm').oninput=()=>stage();$('pf').onsubmit=e=>{e.preventDefault();const g=G.find(g=>g[0]==it);add({id:it,t:'Personalized '+I[it][0].replace(/^T(?=ote)/,'t').replace('Hat','hat'),p:g[3],c:C[col][0],m:$('nm').value.trim()})};
+$('cf').onsubmit=e=>{e.preventDefault();e.target.reset();save();say('Demo only: nothing was sent')};$('ef').onsubmit=e=>{e.preventDefault();e.target.reset();save();say('Demo only: nobody was signed up')};
+$('gal').innerHTML=[['box',Y,'#d5ecff'],['tumbler30',P,'#fff0c9'],['tee',B,'#ffe0ee'],['wallet',B,'#fbc4dd'],['puzzle',P,'#d5ecff'],['pouch',B,'#ffe0ee'],['hat',B,'#fff0c9'],['slate',L,'#ffe0ee']].map(a=>art(...a)).join('');
+// greeting: opens by itself once, then only when tapped
+const greet=o=>{$('hi').hidden=!o;document.body.classList.toggle('greeting',o);$('fab').classList.toggle('on',o);$('fab').setAttribute('aria-expanded',o);if(!o)try{localStorage.setItem('ev-greeted','1')}catch{}};
+let seen=false;try{seen=!!localStorage.getItem('ev-greeted')}catch{}
+if(!seen)setTimeout(()=>{if(!touched)greet(true)},3600);let touched=false;
+$('fab').onclick=()=>{touched=true;greet($('hi').hidden)};$('hx').onclick=()=>{greet(false);$('fab').focus()};
+$('hi').addEventListener('click',e=>{if(e.target.closest('a'))greet(false)});
+document.addEventListener('keydown',e=>{if(e.key=='Escape'&&!$('hi').hidden&&!$('dlg').open)greet(false)});
+// keep entries when the page updates
+const F=['nm','cn','cp','ct','cm','em'],hot=window.claude?.hot;
+function save(){hot?.snapshot?.(()=>({bag,it,col,f:F.map(i=>$(i).value)}))}
+document.addEventListener('input',save);
+const start=d=>{if(d?.f){bag=d.bag||[];it=I[d.it]?d.it:'tee';col=C[d.col]?d.col:0;d.f.forEach((v,i)=>$(F[i]).value=v)}picks();stage();draw()};
+hot?.ready?hot.ready(start):start(hot?.data);
+}</script></body></html>

@@ -150,7 +150,7 @@ fieldset{border:0;padding:0;margin:0}legend{font-weight:700;margin-bottom:8px;pa
 <style>
 #sv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:28px;gap:20px}#sv div{border-radius:200px 200px 24px 24px;padding:44px 26px 32px;text-align:center;background:#fff}#sv svg{width:120px;height:120px;margin:0 auto 14px}#sv p{margin:8px auto 0}
 @media(max-width:760px){#sv{grid-template-columns:minmax(0,1fr)}#sv div{border-radius:24px;display:grid;grid-template-columns:84px 1fr;gap:0 16px;text-align:left;padding:18px}#sv svg{width:84px;height:84px;grid-row:1/3;margin:0}#sv h3{align-self:end}}
-#gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(130px,22.5vw,291px);gap:12px;margin-top:24px}#gal .pic{border-radius:18px;overflow:hidden;width:100%;height:100%}#gal img{height:100%}#gal .pic:first-child{grid-area:span 2/span 2}#gal .pic:nth-child(4){grid-column:span 2}#gal .pic:nth-child(4) img{object-position:50% 52%}
+#gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(130px,22.5vw,291px);gap:12px;margin-top:24px}#gal .pic{border-radius:18px;overflow:hidden;width:100%;height:100%}#gal img{height:100%}#gal .pic:first-child{grid-area:span 2/span 2}#gal .pic:nth-child(4){grid-column:span 2}#gal .pic:nth-child(4) img{object-position:50% 52%}#gal .pic:is(:nth-child(7),:nth-child(12)){grid-column:span 2}#gal .pic:is(:nth-child(7),:nth-child(12)) img{object-position:50% 34%}
 @media(max-width:600px){#gal{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:44vw}}
 #about{background:var(--pink);color:#fff;display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(24px,5vw,64px);align-items:center}#about p{margin-top:14px;font-size:17px}
 #vid{background:var(--sky);border-radius:28px;aspect-ratio:16/9;display:grid;place-content:center;justify-items:center;gap:10px;color:var(--ink);font-weight:700;text-align:center;padding:12px}#vid img{width:min(46%,190px)}
@@ -214,7 +214,7 @@ const press=(el,a,cur,f)=>{el.innerHTML=a.map(([v,t,s])=>`<button type="button" 
 // customer pieces, shown in the gallery only: these were made to order and aren't for sale
 const PH={tumbler:[['tumbler-nails','20oz tumbler with a pink nail art business design'],['tumbler-believe','20oz tumbler with a portrait and Believe in Yourself messages'],['tumbler-collage','20oz tumbler with a pink photo collage, crown and butterflies'],['tumbler-hustle','20oz tumbler with a city sunset and Hustle design'],['tumbler-world','20oz tumbler with a World Boss globe design']],
 cup:[['cup-teacher','Purple glass cup that says A Great Teacher makes a difference'],['cup-butterfly','Lavender glass cup with butterflies and a crown'],['cup-inspire','Purple glass cup with a woman in a pink blazer'],['cup-mama','Clear glass cup with a Mama design'],['cup-selflove','Frosted glass cup with pink bows and affirmations']],
-key:[['keychains-teachers','Three personalized teacher keychains on hooks']],magnet:[['magnets-teachers','Two colorful teacher magnets on a blue fridge']]};
+key:[['keychains-teachers','Three personalized teacher keychains on hooks'],['keychains-family','Three diamond keychains: a mother and child cartoon, Raf and Tre characters, and a curly-haired dog'],['keychains-portraits','Three diamond keychains: a fighter in purple, a sketch of a man with his dog, and a second birthday digger design']],magnet:[['magnets-teachers','Two colorful teacher magnets on a blue fridge']]};
 const KIND={tumbler:['Design your own tumbler','#design','tumbler'],cup:['Ask for a cup like this','#contact'],key:['Ask for keychains like these','#contact'],magnet:['Ask for magnets like these','#contact']};
 const pic=([f,a])=>`<button type="button" class="pic" data-pic="${f}" aria-label="Enlarge photo: ${a}"><img src="photos/${f}.webp" width="800" height="800" loading="lazy" alt="${a}"></button>`;
 const act=(g,i)=>g[7]?`<a class="btn" href="#design" data-item="${g[7]}">Design yours</a>`:g[3]?`<button data-i="${i}" aria-label="Add ${g[1]} to bag">Add to bag</button>`:'<a class="btn alt" href="#contact">Ask us</a>';
@@ -239,7 +239,7 @@ $('cf').onsubmit=e=>{e.preventDefault();e.target.reset();save();say('Demo only: 
 const show=(el,a)=>$(el).innerHTML=a.map(f=>pic(Object.values(PH).flat().find(p=>p[0]==f))).join('');
 // only pieces with no customer face, name or phone number
 show('rec',['cup-teacher','magnets-teachers','cup-inspire','cup-mama']);
-$('gal').innerHTML=['magnets-teachers','cup-inspire','tumbler-nails','keychains-teachers','cup-butterfly','tumbler-believe','cup-teacher','tumbler-hustle','cup-mama','tumbler-collage','cup-selflove','tumbler-world'].map(f=>pic(Object.values(PH).flat().find(p=>p[0]==f))).join('');
+$('gal').innerHTML=['magnets-teachers','cup-inspire','tumbler-nails','keychains-teachers','cup-butterfly','tumbler-believe','keychains-family','cup-teacher','tumbler-hustle','cup-mama','tumbler-collage','keychains-portraits','cup-selflove','tumbler-world'].map(f=>pic(Object.values(PH).flat().find(p=>p[0]==f))).join('');
 // greeting: opens by itself once, then only when tapped
 const greet=o=>{$('hi').hidden=!o;document.body.classList.toggle('greeting',o);$('fab').classList.toggle('on',o);$('fab').setAttribute('aria-expanded',o);if(!o)try{localStorage.setItem('ev-greeted','1')}catch{}};
 let seen=false;try{seen=!!localStorage.getItem('ev-greeted')}catch{}

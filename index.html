@@ -186,9 +186,11 @@ dialog{border:0;padding:24px;width:min(420px,100vw);max-width:none;height:100dvh
 #hi p{font:700 20px/1.15 "League Spartan","Trebuchet MS",sans-serif;padding-right:36px;margin-bottom:6px}#hi .alt{background:var(--blush)}#hi .alt:hover{background:var(--blush2)}
 #hx{position:absolute;right:6px;top:6px;width:44px;min-height:44px;padding:0;background:none;color:var(--ink);font-size:24px}#hx:hover{background:var(--blush)}
 #fab{width:68px;height:68px;padding:0;background:#fff;border:3px solid var(--pink);box-shadow:0 6px 20px #14264a40}#fab:hover{background:var(--blush)}#fab{overflow:hidden;background:var(--sky)}#fab:hover{background:#a9d8ff}#fab svg{width:100%;height:100%}#fab .hand{animation:none}
-@keyframes pop{from{scale:.6;opacity:0}}#toast{bottom:98px}
+@keyframes pop{from{scale:.6;opacity:0}}
+#ask{position:absolute;right:80px;bottom:12px;min-height:44px;padding:0 16px;background:var(--card);color:var(--ink);white-space:nowrap;box-shadow:0 6px 20px #14264a40;transform-origin:100% 50%;animation:pop .4s cubic-bezier(.3,1.5,.5,1)}#ask:hover{background:var(--blush)}#ask::after{content:"";position:absolute;right:-4px;top:50%;width:12px;height:12px;margin-top:-6px;background:inherit;rotate:45deg;border-radius:2px}#toast{bottom:98px}
 </style>
 <aside id="greet" aria-label="Welcome and chat"><div id="hi" hidden><button id="hx" aria-label="Close greeting">&times;</button><svg class="lisa" viewBox="0 0 1250 969" role="img" aria-label="Cartoon shopkeeper waving and holding a gift"></svg><p>Welcome to Ellie's Ville! Looking for a gift?</p><a class="btn" href="#shop">Shop gifts</a><a class="btn alt" href="#order">Start an order</a><a class="btn alt" href="https://wa.me/5926497207?text=Hi%20Ellie%27s%20Ville%21%20I%27d%20like%20help%20choosing%20a%20gift." target="_blank" rel="noopener">Chat on WhatsApp</a><span class="note" style="text-align:center">Monday to Friday, 8am to 4pm</span></div>
+<button type="button" id="ask" hidden>Need help?</button>
 <button id="fab" aria-label="Open greeting and chat" aria-expanded="false" aria-controls="hi"><svg class="lisa" viewBox="345 30 640 640" aria-hidden="true"></svg></button></aside>
 <dialog id="zoom" aria-label="Product photo"><img id="zi" alt=""><button type="button" class="alt">Close</button><a class="btn" id="zl" href="#order">Order one like this</a></dialog>
 <div id="toast" role="status"></div>
@@ -284,10 +286,10 @@ const show=(el,a)=>$(el).innerHTML=a.map(f=>pic(Object.values(PH).flat().find(p=
 // only pieces with no customer face, name or phone number
 show('rec',['cup-teacher','magnets-teachers','cup-inspire','cup-mama']);
 $('gal').innerHTML=['magnets-teachers','cup-inspire','tumbler-nails','keychains-teachers','cup-butterfly','tumbler-believe','keychains-family','cup-teacher','tumbler-hustle','cup-mama','tumbler-collage','keychains-portraits'].map(f=>pic(Object.values(PH).flat().find(p=>p[0]==f))).join('');
-// greeting: opens by itself once, then only when tapped
-const greet=o=>{$('hi').hidden=!o;document.body.classList.toggle('greeting',o);$('fab').classList.toggle('on',o);$('fab').setAttribute('aria-expanded',o);if(!o)try{localStorage.setItem('ev-greeted','1')}catch{}};
+// greeting: a small bubble shows once, and the full card opens only when tapped
+const greet=o=>{$('hi').hidden=!o;$('ask').hidden=true;document.body.classList.toggle('greeting',o);$('fab').classList.toggle('on',o);$('fab').setAttribute('aria-expanded',o);if(!o)try{localStorage.setItem('ev-greeted','1')}catch{}};
 let seen=false;try{seen=!!localStorage.getItem('ev-greeted')}catch{}
-if(!seen)setTimeout(()=>{if(!touched)greet(true)},3600);let touched=false;
+let touched=false;if(!seen)setTimeout(()=>{if(!touched){$('ask').hidden=false;setTimeout(()=>$('ask').hidden=true,12000)}},3600);$('ask').onclick=()=>{touched=true;greet(true);$('hx').focus()};
 $('fab').onclick=()=>{touched=true;greet($('hi').hidden)};$('hx').onclick=()=>{greet(false);$('fab').focus()};
 $('hi').addEventListener('click',e=>{if(e.target.closest('a'))greet(false)});
 document.addEventListener('keydown',e=>{if(e.key=='Escape'&&!$('hi').hidden&&!$('zoom').open)greet(false)});

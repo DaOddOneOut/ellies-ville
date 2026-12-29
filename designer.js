@@ -112,9 +112,11 @@ flat.onpointermove=e=>{const[x,y]=pt(e);if(!P.has(e.pointerId)){flat.style.curso
  if(g.k=='move'){l.x=x-g.x;l.y=clamp(y-g.y,0,H);if(Math.abs(l.x-W/2)<12)l.x=W/2;l.x=clamp(l.x,0,W)}
  else{let a,b;if(g.k=='size')a=Math.hypot(x-l.x,y-l.y),b=Math.atan2(y-l.y,x-l.x);else{const[p,q]=[...P.values()];if(!q)return;a=Math.hypot(p[0]-q[0],p[1]-q[1]);b=Math.atan2(q[1]-p[1],q[0]-p[0])}l.s=clamp(g.s*a/g.d,.12,8);let r=g.r+b-g.a;r=Math.atan2(Math.sin(r),Math.cos(r));l.r=Math.abs(r)<.04?0:r}
  sync();redraw()};
-flat.onpointerup=flat.onpointercancel=e=>{P.delete(e.pointerId);if(g?.mv&&!P.size)commit();if(!P.size||g?.k=='pinch'&&P.size<2)g=null};
+flat.onpointerup=flat.onpointercancel=e=>{P.delete(e.pointerId);if(g?.mv&&!P.size)commit();if(!P.size&&S.L[sel])reveal();if(!P.size||g?.k=='pinch'&&P.size<2)g=null};
 flat.onkeydown=e=>{const l=S.L[sel];if(!l)return;const n=e.shiftKey?50:10,m={ArrowLeft:[-n,0],ArrowRight:[n,0],ArrowUp:[0,-n],ArrowDown:[0,n]}[e.key];if(m){e.preventDefault();l.x=clamp(l.x+m[0],0,W);l.y=clamp(l.y+m[1],0,H);commit()}else if(e.key=='Delete'||e.key=='Backspace'){e.preventDefault();drop()}};
-const add=l=>{S.L.push({x:W/2,y:H/2,s:1,r:0,...l});sel=S.L.length-1;turnTo(0);commit()};
+const add=l=>{S.L.push({x:W/2,y:H/2,s:1,r:0,...l});sel=S.L.length-1;turnTo(0);commit();reveal()};
+// bring the edit panel into view if the controls were scrolled further down
+const reveal=()=>{const a=$('dtools').getBoundingClientRect().top,b=$('dstage').getBoundingClientRect(),y=matchMedia('(max-width:680px)').matches?b.bottom+12:b.top;if(a<y-4)scrollBy(0,a-y)};
 const drop=()=>{S.L.splice(sel,1);sel=-1;commit()};
 
 /* ---------- photos ---------- */
@@ -134,14 +136,14 @@ for(const b of $('dbgs').children)b.onclick=()=>{S.bg=b.dataset.bg;commit()};
 $('dbc').onclick=e=>{const c=e.target.dataset.bc;if(c){S.bg='plain';S.bc=c;commit()}};
 $('dstk').innerHTML=Object.keys(STK).map(k=>`<button type="button" class="bg" data-k="${k}"><canvas width="120" height="100"></canvas>${STK[k][0]}</button>`).join('');
 for(const b of $('dstk').children){const c=b.firstChild.getContext('2d');c.translate(60,50);c.scale(.42,.42);STK[b.dataset.k][1](c,'#d6167c');b.onclick=()=>add({t:'stk',k:b.dataset.k,c:'#d6167c',s:1.2,x:W/2+(uid++%5-2)*110,y:H*.25})}
-$('dtadd').onclick=()=>{add({t:'txt',text:'Your text',f:0,c:'#d6167c',o:1,y:H*.5,s:.9});$('dtext').focus();$('dtext').select()};
+$('dtadd').onclick=()=>{add({t:'txt',text:'Your text',f:0,c:'#d6167c',o:1,y:H*.5,s:.9});$('dtext').focus({preventScroll:true});$('dtext').select()};
 $('dtext').oninput=e=>{const l=S.L[sel];if(l){l.text=e.target.value;names();warn();redraw()}};$('dtext').onchange=()=>commit();
 $('dfonts').onclick=e=>{const f=e.target.dataset.f,l=S.L[sel];if(f&&l){l.f=+f;commit()}};
 $('dlc').onclick=e=>{const c=e.target.dataset.lc,l=S.L[sel];if(c&&l){l.c=c;commit()}};
 $('dout').onchange=e=>{const l=S.L[sel];if(l){l.o=e.target.checked?1:0;commit()}};
 $('dsize').oninput=e=>{const l=S.L[sel];if(l){l.s=1.05**+e.target.value;warn();redraw()}};$('drot').oninput=e=>{const l=S.L[sel];if(l){l.r=e.target.value*Math.PI/180;redraw()}};
 $('dsize').onchange=$('drot').onchange=()=>commit();
-$('ddel').onclick=()=>drop();$('ddup').onclick=()=>{const l=copy(S.L[sel]);l.x=(l.x+90)%W;l.y=clamp(l.y+90,0,H);S.L.push(l);sel=S.L.length-1;commit()};
+$('ddone').onclick=()=>{sel=-1;ui();redraw(false)};$('ddel').onclick=()=>drop();$('ddup').onclick=()=>{const l=copy(S.L[sel]);l.x=(l.x+90)%W;l.y=clamp(l.y+90,0,H);S.L.push(l);sel=S.L.length-1;commit()};
 $('dup').onclick=()=>{const l=S.L.splice(sel,1)[0];sel=Math.min(S.L.length,sel+1);S.L.splice(sel,0,l);commit()};
 $('ddown').onclick=()=>{const l=S.L.splice(sel,1)[0];sel=Math.max(0,sel-1);S.L.splice(sel,0,l);commit()};
 $('dbk').onclick=()=>{const l=S.L[sel],b=l.x>W*.25&&l.x<W*.75;l.x=b?0:W/2;commit();turnTo(b?Math.PI:0)};
@@ -153,7 +155,7 @@ const sync=()=>{const l=S.L[sel];if(l){$('dsize').value=Math.log(l.s)/Math.log(1
 const blurry=l=>l.t=='img'&&imgs[l.i]&&imgs[l.i].w/(400*l.s/200)<150;
 const over=l=>{if(l.t!='txt')return false;const[w,h]=size(l),s=Math.abs(Math.sin(l.r)),c=Math.abs(Math.cos(l.r)),q=(s*w+c*(h-40))*l.s/2,p=(c*(w-30)+s*h)*l.s/2;return l.y-q<SAFE||l.y+q>H-SAFE||!it().wrap&&(l.x-p<SAFE||l.x+p>W-SAFE)};
 const warn=()=>{const l=S.L[sel],b=S.L.some(blurry),o=S.L.some(over);$('dwarn').textContent=l&&blurry(l)?'This photo may print blurry at this size. Make it smaller or use a larger picture.':l&&over(l)?'This text is outside the dashed line and could be cut off.':l&&it().wrap&&l.t=='txt'&&size(l)[0]*l.s>W*.42?"These words wrap around the sides, so they can't all be seen from the front.":b?'One of your photos may print blurry.':o?'Some text is outside the dashed line and could be cut off.':'';$('dwarn').hidden=!$('dwarn').textContent};
-const ui=()=>{const l=S.L[sel];names();$('dedit').hidden=!l;
+const ui=()=>{const l=S.L[sel];names();$('dedit').hidden=!l;$('dpick').hidden=!!l;if(l)$('dename').textContent=l.t=='txt'?'Edit text':l.t=='img'?'Edit photo':'Edit '+STK[l.k][0].toLowerCase();
  for(const b of $('dbgs').children)b.setAttribute('aria-pressed',b.dataset.bg==S.bg);$('dbc').innerHTML=sw(S.bg=='plain'?S.bc:'','bc');
  $('dundo').disabled=at<1;$('dredo').disabled=at>=hist.length-1;
  if(l){$('dtx').hidden=l.t!='txt';$('dcol').hidden=l.t=='img';$('dfill').hidden=l.t!='img';if(l.t=='txt'){if($('dtext').value!=l.text)$('dtext').value=l.text;$('dout').checked=!!l.o;$('dfonts').innerHTML=FONT.map((f,i)=>`<button type="button" data-f="${i}" aria-pressed="${i==l.f}" style="font-family:'${f[0]}'">${f[1]}</button>`).join('')}if(l.t!='img')$('dlc').innerHTML=sw(l.c,'lc');$('dbk').hidden=!it().wrap;$('dbk').textContent=l.x>W*.25&&l.x<W*.75?'Move to back':'Move to front';sync()}warn()};
@@ -172,7 +174,7 @@ $('dform').onsubmit=e=>{e.preventDefault();cancelAnimationFrame(spin);const r=ro
 const measure=k=>{M=k;W=it().inches[0]*200;H=it().inches[1]*200};
 const use=k=>{if(S){store();saved[M]={S,hist,at}}measure(k);tex.height=Math.round(tex.width*H/W);[CW,CH]=it().view;rot=0;sel=-1;cancelAnimationFrame(spin);
  const o=saved[k];if(o.hist)({S,hist,at}=o);else{S=o.S;hist=[copy(S)];at=0}
- box.dataset.m=k;flat.style.aspectRatio=W+'/'+H;cup.style.aspectRatio=CW+'/'+CH;$('dtitle').textContent=it().title;$('dintro').textContent=it().intro;
+ box.dataset.m=k;flat.style.aspectRatio=W+'/'+H;cup.style.aspectRatio=CW+'/'+CH;box.style.setProperty('--cr',CW/CH);$('dtitle').textContent=it().title;$('dintro').textContent=it().intro;
  $('dmarks').hidden=!guides||!it().wrap;$('dturn').hidden=!it().wrap;$('dmouse').hidden=it().wrap;$('dadd').textContent=`Add to bag, GY$${it().price.toLocaleString('en-US')}`;
  $('dbest').textContent=`${it().inches.map(v=>Math.round(v*DPI)).join(' by ')} pixels`;$('dcupv').textContent=it().wrap?'On the tumbler':'On the desk';
  cup.setAttribute('aria-label',it().wrap?'Your design on a tumbler. Drag or use the arrow keys to turn it':'Your design on a mousepad');
@@ -181,6 +183,7 @@ for(const b of document.querySelectorAll('#ditem button'))b.onclick=()=>b.datase
 // any link to #design can carry data-item to open the right one
 document.addEventListener('click',e=>{const a=e.target.closest('a[data-item]');if(a&&ITEMS[a.dataset.item]&&a.dataset.item!=M)use(a.dataset.item)});
 addEventListener('pagehide',store);
+const near=new IntersectionObserver(e=>document.body.classList.toggle('designing',e[0].isIntersecting),{rootMargin:'-45% 0px -45% 0px'});near.observe($('dwork'));
 
 /* ---------- start ---------- */
 const go=async()=>{for(const k in ITEMS){measure(k);let s=starter(k);try{const d=JSON.parse(localStorage.getItem(it().key));if(d?.S?.L&&BG[d.S.bg]){await Promise.all(Object.entries(d.I||{}).map(([i,q])=>load(q,i).catch(()=>{})));s=d.S;s.L=s.L.filter(l=>l.t!='img'||imgs[l.i])}}catch{}saved[k]={S:s}}

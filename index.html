@@ -75,6 +75,11 @@ nav{display:flex;gap:4px;margin-left:auto;overflow-x:auto}nav a{flex:none;paddin
 </svg></section>
 
 <style>
+#recent{padding-bottom:0}#rec{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}#rec .pic{border-radius:20px;overflow:hidden}#rec img{width:100%;height:auto;aspect-ratio:1;object-fit:cover}
+@media(max-width:680px){#rec{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:0 16px;scroll-padding:16px;scrollbar-width:none}#rec .pic{flex:0 0 58%;scroll-snap-align:start}}
+</style>
+<section class="band" id="recent"><div class="top" style="margin-bottom:16px;align-items:center"><h2>Recently made</h2><a href="#gallery" style="font-weight:700;padding:10px 0">See more pieces</a></div><div id="rec"></div></section>
+<style>
 .top{display:flex;flex-wrap:wrap;gap:16px;align-items:end;justify-content:space-between;margin-bottom:24px}.chips{display:flex;flex-wrap:wrap;gap:8px}
 .chips button{background:var(--blush);color:var(--ink);padding:0 16px}.chips [aria-pressed=true]{background:var(--deep);color:#fff}
 #grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 18px}#grid article{display:grid;grid-template-rows:auto auto auto 1fr auto;align-content:start}#grid svg{width:100%;height:auto;border-radius:20px;padding:10%}
@@ -87,40 +92,49 @@ nav{display:flex;gap:4px;margin-left:auto;overflow-x:auto}nav a{flex:none;paddin
 
 <style>
 #design{background:var(--sky)}#design .top p{max-width:56ch;margin-top:8px}[hidden]{display:none!important}
-#dgrid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px 32px}
+#design{--fh:calc(100vh - 270px)}#dwork{display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:20px;align-items:start}
+#dstage{position:sticky;top:78px}#dside{display:grid;gap:16px}#dtop{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between}
+#dgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.42fr);gap:20px;margin-top:14px;align-items:center}
 .card{background:#fff;border-radius:24px;padding:18px}.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 #design .q{background:var(--blush);color:var(--ink);padding:0 15px;min-height:44px;font-size:15px}#design .q:hover{background:#ffdcec}#design .q:disabled{opacity:.4;cursor:default}#design [aria-pressed=true]:not(.sw){background:var(--deep);color:#fff}
-#dwrap{position:relative;margin:14px 0 0}#dflat{width:100%;height:auto;aspect-ratio:93/82;display:block;border-radius:6px;box-shadow:0 0 0 1px #b9cfe8}
+#dwrap{max-width:calc(max(var(--fh),260px)*1.13);margin:0 auto}#dflat{width:100%;height:auto;aspect-ratio:93/82;display:block;border-radius:6px;box-shadow:0 0 0 1px #b9cfe8}
 #dmarks{display:grid;grid-template-columns:1fr 2fr 1fr;font-size:14px;font-weight:700;color:#4a5b7c;margin-top:8px;text-align:center}#dmarks span{border-top:3px solid #b9cfe8;padding-top:4px}#dmarks span:nth-child(2){border-color:var(--pink);color:var(--ink);margin:0 6px}
-#dcupbox{text-align:center;display:grid;align-content:center}#dcup{width:100%;max-width:264px;height:auto;aspect-ratio:300/560;margin:0 auto;cursor:grab;touch-action:pan-y}#dcupbox .bar{justify-content:center;margin-top:10px}
-#dtools{margin-top:18px;display:grid;gap:14px}#dtabs{padding-bottom:14px;border-bottom:1px solid #d7e3f2}
+#dcupbox{text-align:center}#dcup{width:min(100%,calc(max(var(--fh),240px)*var(--cr,.54) - 34px));height:auto;margin:0 auto;cursor:grab;touch-action:pan-y}#dcupbox .bar{justify-content:center;margin-top:10px}#dcupbox .bar:has(>[hidden]:only-child){display:none}
+#dtools{display:grid;gap:14px}#dpick{display:grid;gap:14px;border-top:1px solid #d7e3f2;padding-top:14px}#design #ddone{background:var(--pink);color:#fff}#dtabs{padding-bottom:14px;border-bottom:1px solid #d7e3f2}
 .bgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px}#design .bg{display:grid;gap:6px;padding:6px 6px 10px;border-radius:16px;background:#fff;color:var(--ink);font-size:14px;min-height:0;box-shadow:inset 0 0 0 1px #d7e3f2;justify-items:center}#design .bg:hover{background:var(--blush)}.bg canvas{width:100%;height:auto;border-radius:10px}
 #design .sw{width:44px;min-height:44px;padding:0;border:4px solid #fff;box-shadow:0 0 0 2px #b9cfe8}#design .sw[aria-pressed=true]{box-shadow:0 0 0 4px var(--deep)}
 #dedit{border-top:1px solid #d7e3f2;padding-top:14px;display:grid;gap:14px}.two{display:grid;grid-template-columns:1fr 1fr;gap:14px 20px}#design input[type=range]{padding:0;border:0;min-height:44px;accent-color:var(--pink);background:none}
 #design input[type=checkbox]{width:24px;min-height:24px;height:24px;flex:none;accent-color:var(--pink);margin:0}.chk{display:flex;gap:10px;align-items:center;font-weight:600;min-height:44px}
-#dwarn{background:#fff0c9;border-radius:12px;padding:10px 14px;font-weight:700;max-width:none}#dform{margin-top:18px;display:grid;grid-template-columns:1fr auto auto;gap:14px;align-items:center}
+#dwarn{background:#fff0c9;border-radius:12px;padding:10px 14px;font-weight:700;max-width:none}#dform{display:grid;gap:14px;align-items:center}
 .up{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:99px;background:var(--pink);color:#fff;cursor:pointer;width:max-content}.up:hover{background:#b30f66}.up:focus-within{outline:3px solid var(--deep);outline-offset:3px}.up input{position:absolute;opacity:0;width:1px;height:1px;min-height:0;padding:0}
-#dview{display:none}#design[data-m=pad] #dgrid{grid-template-columns:minmax(0,1fr) 400px}#design[data-m=pad] #dcup{max-width:380px;cursor:default}#design #ditem .q{background:#fff}#design #ditem [aria-pressed=true]{background:var(--pink)}
-@media(max-width:900px){#dgrid,#design[data-m=pad] #dgrid{grid-template-columns:minmax(0,1fr)}#dview{display:flex;margin-bottom:12px}#dview button{flex:1}#design[data-v=flat] #dcupbox,#design[data-v=cup] #dflatbox{display:none}#dcup{max-width:210px}#dgrid{gap:0}#dform{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:480px){.card{padding:12px;border-radius:18px}.two{grid-template-columns:minmax(0,1fr);gap:4px}.bgs{grid-template-columns:repeat(3,minmax(0,1fr))}#design .bg{font-size:13px}}
+#dview{display:none}#design[data-m=pad] #dcup{cursor:default}#design[data-m=pad] #dgrid{grid-template-columns:minmax(0,1fr) minmax(0,.72fr)}#design #ditem .q{background:#fff}#design #ditem [aria-pressed=true]{background:var(--pink)}
+/* one picture at a time once space is tight; the design stays on screen beside the controls */
+@media(max-width:1180px){#dwork{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}#design #dgrid,#design[data-m=pad] #dgrid{grid-template-columns:minmax(0,1fr)}#dview{display:flex}#design[data-v=flat] #dcupbox,#design[data-v=cup] #dflatbox{display:none}}
+@media(max-width:1000px){#dstage{top:8px}#design{--fh:calc(100vh - 230px)}}
+@media(max-width:680px){#design{--fh:36vh}#dwork{grid-template-columns:minmax(0,1fr);gap:12px}#dstage{z-index:3;box-shadow:0 8px 22px #14264a33}#design .card{padding:10px;border-radius:18px}#design #dside .card{padding:14px}
+#dtop{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:6px}#dtop .bar{flex:none;flex-wrap:nowrap;gap:6px}#dtabs{gap:6px}#dtabs .q{padding:0 11px!important}#dview{order:-1}#dtop .q{flex:none;padding:0 12px;font-size:14px}#dgrid{margin-top:10px}#dmarks{font-size:13px;margin-top:5px}
+#dlist{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:4px}#dlist button{flex:none}#design:has(#dtext:focus){--fh:24vh}.bgs{grid-template-columns:repeat(3,minmax(0,1fr))}#design .bg{font-size:13px}#design .two{gap:14px}}
+/* while designing, the menu and chat button step aside */
+header,#greet{transition:transform .25s,opacity .25s}.designing #greet{opacity:0;visibility:hidden}@media(max-width:1000px){.designing header{transform:translateY(-110%)}}
 </style>
 <section class="band" id="design" data-v="flat"><div class="top"><div><h2 id="dtitle">Design your own tumbler</h2><p id="dintro"></p></div><div class="bar" id="ditem" role="group" aria-label="What are you designing?"><button type="button" class="q" data-m="tumbler">20oz tumbler</button><button type="button" class="q" data-m="pad">Mousepad</button></div></div>
-<div class="bar" id="dview"><button type="button" class="q" data-v="flat" aria-pressed="true">Flat template</button><button type="button" class="q" data-v="cup" id="dcupv" aria-pressed="false">On the tumbler</button></div>
-<div id="dgrid"><div class="card" id="dflatbox"><div class="bar"><button type="button" class="q" id="dundo">Undo</button><button type="button" class="q" id="dredo">Redo</button><button type="button" class="q" id="dguide" aria-pressed="true">Guides</button><button type="button" class="q" id="dreset">Start blank</button></div>
-<div id="dwrap"><canvas id="dflat" tabindex="0" role="application" aria-label="Flat wrap template. Select an item, then use the arrow keys to move it"></canvas><div id="dmarks"><span>Back</span><span>Front</span><span>Back</span></div></div><p class="note" style="margin-top:8px">Drag to move. Pull the pink dot to resize and turn. Keep words inside the dashed line.</p></div>
-<div class="card" id="dcupbox"><canvas id="dcup" tabindex="0" role="img" aria-label="Your design on a tumbler. Drag or use the arrow keys to turn it"></canvas><div class="bar" id="dturn"><button type="button" class="q" id="dfront">Front</button><button type="button" class="q" id="dback">Back</button><button type="button" class="q" id="dspin">Spin</button></div><div class="bar"><button type="button" class="q" id="dmouse" aria-pressed="true" hidden>Show mouse</button></div></div></div>
-<div class="card" id="dtools"><div class="bar" id="dtabs"><button type="button" class="q" data-t="designs">Designs</button><button type="button" class="q" data-t="photo">Photos</button><button type="button" class="q" data-t="text">Text</button><button type="button" class="q" data-t="stick">Stickers</button></div>
-<div data-p="designs"><div class="bgs" id="dbgs"></div><p style="font-weight:700;margin:16px 0 8px">Or a plain color</p><div class="bar" id="dbc"></div></div>
-<div data-p="photo" hidden><label class="up">Upload a photo or design<input type="file" id="dfile" accept="image/png,image/jpeg,image/webp" multiple></label><p class="note" style="margin-top:10px">For a full design of your own, upload it here and tap "Fill the whole template". Best size: <span id="dbest"></span>. Your pictures stay on your device in this demo.</p></div>
-<div data-p="text" hidden><button type="button" id="dtadd">Add text</button><p class="note" style="margin-top:10px">Names, dates, quotes or a business name.</p></div>
-<div data-p="stick" hidden><div class="bgs" id="dstk"></div></div>
-<div><p style="font-weight:700;margin-bottom:8px">On your design</p><div class="chips" id="dlist"></div><p class="note" id="dnone">Nothing yet. Add a photo, text or a sticker.</p></div>
-<div id="dedit" hidden><div id="dtx" style="display:grid;gap:12px"><label for="dtext">Words<textarea id="dtext" rows="2" maxlength="80"></textarea></label><div class="chips" id="dfonts"></div><label class="chk"><input type="checkbox" id="dout">Outline around the letters</label></div>
+<div id="dwork"><div class="card" id="dstage"><div id="dtop"><div class="bar"><button type="button" class="q" id="dundo">Undo</button><button type="button" class="q" id="dredo">Redo</button><button type="button" class="q" id="dguide" aria-pressed="true">Guides</button><button type="button" class="q" id="dreset">Start blank</button></div>
+<div class="bar" id="dview"><button type="button" class="q" data-v="flat" aria-pressed="true">Flat</button><button type="button" class="q" data-v="cup" id="dcupv" aria-pressed="false">On the tumbler</button></div></div>
+<div id="dgrid"><div id="dflatbox"><div id="dwrap"><canvas id="dflat" tabindex="0" role="application" aria-label="Flat template. Select an item, then use the arrow keys to move it"></canvas><div id="dmarks"><span>Back</span><span>Front</span><span>Back</span></div></div></div>
+<div id="dcupbox"><canvas id="dcup" tabindex="0" role="img" aria-label="Preview"></canvas><div class="bar" id="dturn"><button type="button" class="q" id="dfront">Front</button><button type="button" class="q" id="dback">Back</button><button type="button" class="q" id="dspin">Spin</button></div><div class="bar"><button type="button" class="q" id="dmouse" aria-pressed="true" hidden>Show mouse</button></div></div></div></div>
+<div id="dside"><div class="card" id="dtools"><div><p style="font-weight:700;margin-bottom:8px">On your design <span class="note" style="font-weight:400">(tap one to edit)</span></p><div class="chips" id="dlist"></div><p class="note" id="dnone">Nothing yet. Add a photo, text or a sticker.</p></div>
+<p id="dwarn" role="status" hidden></p>
+<div id="dedit" hidden><div class="bar" style="justify-content:space-between"><b id="dename"></b><button type="button" class="q" id="ddone">Done</button></div><div id="dtx" style="display:grid;gap:12px"><label for="dtext">Words<textarea id="dtext" rows="2" maxlength="80"></textarea></label><div class="chips" id="dfonts"></div><label class="chk"><input type="checkbox" id="dout">Outline around the letters</label></div>
 <div class="bar" id="dcol"><span id="dlc" class="bar"></span></div>
 <div class="two"><label for="dsize">Size<input type="range" id="dsize" min="-42" max="42" step="1"></label><label for="drot">Turn<input type="range" id="drot" min="-180" max="180" step="1"></label></div>
 <div class="bar"><button type="button" class="q" id="dfill">Fill the whole template</button><button type="button" class="q" id="dbk">Move to back</button><button type="button" class="q" id="dup">Bring forward</button><button type="button" class="q" id="ddown">Send behind</button><button type="button" class="q" id="ddup">Copy</button><button type="button" class="q" id="ddel">Delete</button></div></div>
-<p id="dwarn" role="status" hidden></p></div>
-<form class="card" id="dform"><label class="chk"><input type="checkbox" id="dok" required>I checked my design, and I have permission to use these pictures.</label><button type="button" class="alt" id="dsave" style="background:var(--blush)">Save print file</button><button id="dadd">Add to bag</button></form></section>
+<div id="dpick"><div class="bar" id="dtabs"><button type="button" class="q" data-t="designs">Designs</button><button type="button" class="q" data-t="photo">Photos</button><button type="button" class="q" data-t="text">Text</button><button type="button" class="q" data-t="stick">Stickers</button></div>
+<div data-p="designs"><div class="bgs" id="dbgs"></div><p style="font-weight:700;margin:16px 0 8px">Or a plain color</p><div class="bar" id="dbc"></div></div>
+<div data-p="photo" hidden><label class="up">Upload a photo or design<input type="file" id="dfile" accept="image/png,image/jpeg,image/webp" multiple></label><p class="note" style="margin-top:10px">For a full design of your own, upload it here and tap "Fill the whole template". Best size: <span id="dbest"></span>. Your pictures stay on your device in this demo.</p></div>
+<div data-p="text" hidden><button type="button" id="dtadd">Add text</button><p class="note" style="margin-top:10px">Names, dates, quotes or a business name.</p></div>
+<div data-p="stick" hidden><div class="bgs" id="dstk"></div></div></div>
+</div>
+<form class="card" id="dform"><label class="chk"><input type="checkbox" id="dok" required>I checked my design, and I have permission to use these pictures.</label><button type="button" class="alt" id="dsave" style="background:var(--blush)">Save print file</button><button id="dadd">Add to bag</button></form></div></div></section>
 <style>
 #personalize{background:var(--deep);color:#fff;display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(24px,5vw,64px);align-items:center}
 #stage{background:var(--sky);border-radius:28px;width:100%;height:auto}#personalize form{display:grid;gap:18px}#personalize p{color:#e3f0ff}
@@ -222,6 +236,9 @@ const stage=()=>{const t=$('nm').value.trim(),[,x,y,w]=I[it],s=Math.min(46,w/Mat
 const picks=()=>{press($('items'),Object.keys(I).map(k=>[k,I[k][0]]),it,v=>{it=v;stage()});press($('cols'),C.map((c,i)=>[i,'',`aria-label="${c[1]}" style="background:${c[0]}"`]),col,v=>{col=+v;stage()})};
 $('nm').oninput=()=>stage();$('pf').onsubmit=e=>{e.preventDefault();const g=G.find(g=>g[0]==it);add({id:it,t:'Personalized '+I[it][0].replace(/^T(?=ote)/,'t').replace('Hat','hat'),p:g[3],c:C[col][0],m:$('nm').value.trim()})};
 $('cf').onsubmit=e=>{e.preventDefault();e.target.reset();save();say('Demo only: nothing was sent')};$('ef').onsubmit=e=>{e.preventDefault();e.target.reset();save();say('Demo only: nobody was signed up')};
+const show=(el,a)=>$(el).innerHTML=a.map(f=>pic(Object.values(PH).flat().find(p=>p[0]==f))).join('');
+// only pieces with no customer face, name or phone number
+show('rec',['cup-teacher','magnets-teachers','cup-inspire','cup-mama']);
 $('gal').innerHTML=['magnets-teachers','cup-inspire','tumbler-nails','keychains-teachers','cup-butterfly','tumbler-believe','cup-teacher','tumbler-hustle','cup-mama','tumbler-collage','cup-selflove','tumbler-world'].map(f=>pic(Object.values(PH).flat().find(p=>p[0]==f))).join('');
 // greeting: opens by itself once, then only when tapped
 const greet=o=>{$('hi').hidden=!o;document.body.classList.toggle('greeting',o);$('fab').classList.toggle('on',o);$('fab').setAttribute('aria-expanded',o);if(!o)try{localStorage.setItem('ev-greeted','1')}catch{}};

@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Ellie's Ville shop demo</title>
-<meta name="claude:search" content="Website demo for Ellie's Ville, a custom gift shop. Visitors browse gifts with prices and photos, add them to a bag, preview a name on a shirt, tote, tumbler or hat, fill in a request form, or open a WhatsApp chat from a waving cartoon shopkeeper in the corner. It opens on an illustrated villa storefront in blue and fuchsia. Also a gift shop homepage mockup.">
+<meta name="claude:search" content="Website demo for Ellie's Ville, a custom gift shop. Visitors browse gifts with prices and photos, add them to a bag, design a tumbler wrap with photos, text and stickers on a turning preview, put a name on a shirt, tote or hat, fill in a request form, or open a WhatsApp chat from a waving cartoon shopkeeper in the corner. It opens on an illustrated villa storefront in blue and fuchsia. Also a gift shop homepage mockup.">
 <meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">
-<link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@600;700&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@600;700&family=Nunito+Sans:wght@400;600;700&family=Pacifico&family=Playfair+Display:wght@700&family=Caveat:wght@700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--blue:#0a78e3;--deep:#0759ad;--pink:#d6167c;--blush:#fff0f7;--sky:#bfe2ff;--ink:#14264a}
 *{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:120px}
@@ -23,7 +23,7 @@ input,select,textarea{font:16px "Nunito Sans",sans-serif;width:100%;min-height:4
 header{position:sticky;top:0;z-index:5;background:#fff;display:flex;flex-wrap:wrap;align-items:center;gap:0 20px;padding:8px max(16px,calc((100vw - 1200px)/2))}
 header>a{display:flex;align-items:center;gap:10px;font:700 23px "League Spartan",sans-serif;text-decoration:none;color:var(--deep)}header img{width:46px}
 nav{display:flex;gap:4px;margin-left:auto;overflow-x:auto}nav a{flex:none;padding:11px 10px;text-decoration:none;font-weight:700;color:var(--ink)}nav a:hover{color:var(--pink)}
-@media(max-width:820px){nav{order:3;width:calc(100% + 32px);margin:0 -16px;padding:0 6px}#bag{margin-left:auto}}
+@media(max-width:1000px){nav{order:3;width:calc(100% + 32px);margin:0 -16px;padding:0 6px}#bag{margin-left:auto}}
 .hero{background:linear-gradient(#a9d8ff,#e6f4ff 72%);text-align:center;padding-top:clamp(28px,4vw,46px);overflow:hidden}
 .hero p{margin:12px auto 20px;font-size:18px;padding:0 16px}.hero h1{padding:0 16px}.go{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;padding:0 16px}
 #villa{--h:clamp(390px,42vw,580px);height:var(--h);width:calc(var(--h)*1.9355);max-width:none;margin:22px 0 0 50%;translate:-50% 0;overflow:visible}
@@ -35,11 +35,11 @@ nav{display:flex;gap:4px;margin-left:auto;overflow-x:auto}nav a{flex:none;paddin
 #shopkeeper{transition:opacity .35s}.greeting #shopkeeper{opacity:0}
 </style>
 <header><a href="#top"><img src="logo.png" alt="" width="46" height="46">Ellie's Ville</a>
-<nav aria-label="Main"><a href="#shop">Shop</a><a href="#personalize">Personalize</a><a href="#services">Services</a><a href="#gallery">Gallery</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+<nav aria-label="Main"><a href="#shop">Shop</a><a href="#design">Design your own</a><a href="#personalize">Personalize</a><a href="#services">Services</a><a href="#gallery">Gallery</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
 <button id="bag" aria-haspopup="dialog">Bag (<span id="n">0</span>)</button></header>
 
 <main id="top"><section class="hero"><h1>Gifts made just for them</h1><p>Personalized pieces and ready-to-give packages from Ellie's Ville.</p>
-<div class="go"><a class="btn" href="#shop">Shop gifts</a><a class="btn alt" href="#personalize">Personalize one</a></div>
+<div class="go"><a class="btn" href="#shop">Shop gifts</a><a class="btn alt" href="#design">Design your own</a></div>
 <svg id="villa" viewBox="0 0 1200 620" preserveAspectRatio="xMidYMax slice" role="img" aria-label="A white villa gift shop with a blue roof, striped awnings, gifts in arched windows, fuchsia flowers and the shopkeeper waving from the door">
 <defs>
 <symbol id="tee" viewBox="0 0 200 200"><path d="M70 28 22 56l18 40 20-9v87h80V87l20 9 18-40-48-28q-30 26-60 0z" fill="var(--c)"/><path d="M140 87v87h-18q8-50 6-104z" fill="#14264a" opacity=".13"/><path d="M70 28q30 26 60 0l-7-3q-23 16-46 0z" fill="#14264a" opacity=".22"/></symbol>
@@ -86,6 +86,42 @@ nav{display:flex;gap:4px;margin-left:auto;overflow-x:auto}nav a{flex:none;paddin
 </style>
 <section class="band" id="shop"><div class="top"><div><h2>Shop gifts</h2><p class="note" style="margin-top:8px">One standard price per item, in Guyana dollars. Drawings stand in where photos are still to come.</p></div><div class="chips" id="cats"></div></div><div id="grid"></div></section>
 
+<style>
+#design{background:var(--sky)}#design .top p{max-width:56ch;margin-top:8px}[hidden]{display:none!important}
+#dgrid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px 32px}
+.card{background:#fff;border-radius:24px;padding:18px}.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#design .q{background:var(--blush);color:var(--ink);padding:0 15px;min-height:44px;font-size:15px}#design .q:hover{background:#ffdcec}#design .q:disabled{opacity:.4;cursor:default}#design [aria-pressed=true]:not(.sw){background:var(--deep);color:#fff}
+#dwrap{position:relative;margin:14px 0 0}#dflat{width:100%;height:auto;aspect-ratio:93/82;display:block;border-radius:6px;box-shadow:0 0 0 1px #b9cfe8}
+#dmarks{display:grid;grid-template-columns:1fr 2fr 1fr;font-size:14px;font-weight:700;color:#4a5b7c;margin-top:8px;text-align:center}#dmarks span{border-top:3px solid #b9cfe8;padding-top:4px}#dmarks span:nth-child(2){border-color:var(--pink);color:var(--ink);margin:0 6px}
+#dcupbox{text-align:center;display:grid;align-content:center}#dcup{width:100%;max-width:264px;height:auto;aspect-ratio:300/560;margin:0 auto;cursor:grab;touch-action:pan-y}#dcupbox .bar{justify-content:center;margin-top:10px}
+#dtools{margin-top:18px;display:grid;gap:14px}#dtabs{padding-bottom:14px;border-bottom:1px solid #d7e3f2}
+.bgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px}#design .bg{display:grid;gap:6px;padding:6px 6px 10px;border-radius:16px;background:#fff;color:var(--ink);font-size:14px;min-height:0;box-shadow:inset 0 0 0 1px #d7e3f2;justify-items:center}#design .bg:hover{background:var(--blush)}.bg canvas{width:100%;height:auto;border-radius:10px}
+#design .sw{width:44px;min-height:44px;padding:0;border:4px solid #fff;box-shadow:0 0 0 2px #b9cfe8}#design .sw[aria-pressed=true]{box-shadow:0 0 0 4px var(--deep)}
+#dedit{border-top:1px solid #d7e3f2;padding-top:14px;display:grid;gap:14px}.two{display:grid;grid-template-columns:1fr 1fr;gap:14px 20px}#design input[type=range]{padding:0;border:0;min-height:44px;accent-color:var(--pink);background:none}
+#design input[type=checkbox]{width:24px;min-height:24px;height:24px;flex:none;accent-color:var(--pink);margin:0}.chk{display:flex;gap:10px;align-items:center;font-weight:600;min-height:44px}
+#dwarn{background:#fff0c9;border-radius:12px;padding:10px 14px;font-weight:700;max-width:none}#dform{margin-top:18px;display:grid;grid-template-columns:1fr auto auto;gap:14px;align-items:center}
+.up{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:99px;background:var(--pink);color:#fff;cursor:pointer;width:max-content}.up:hover{background:#b30f66}.up:focus-within{outline:3px solid var(--deep);outline-offset:3px}.up input{position:absolute;opacity:0;width:1px;height:1px;min-height:0;padding:0}
+#dview{display:none}
+@media(max-width:900px){#dgrid{grid-template-columns:minmax(0,1fr)}#dview{display:flex;margin-bottom:12px}#dview button{flex:1}#design[data-v=flat] #dcupbox,#design[data-v=cup] #dflatbox{display:none}#dcup{max-width:210px}#dgrid{gap:0}#dform{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.card{padding:12px;border-radius:18px}.two{grid-template-columns:minmax(0,1fr);gap:4px}.bgs{grid-template-columns:repeat(3,minmax(0,1fr))}#design .bg{font-size:13px}}
+</style>
+<section class="band" id="design" data-v="flat"><div class="top"><div><h2>Design your own tumbler</h2><p>Pick a design or upload your own, then add photos and words. The flat template wraps all the way around a 20oz tumbler.</p></div></div>
+<div class="bar" id="dview"><button type="button" class="q" data-v="flat" aria-pressed="true">Flat template</button><button type="button" class="q" data-v="cup" aria-pressed="false">On the tumbler</button></div>
+<div id="dgrid"><div class="card" id="dflatbox"><div class="bar"><button type="button" class="q" id="dundo">Undo</button><button type="button" class="q" id="dredo">Redo</button><button type="button" class="q" id="dguide" aria-pressed="true">Guides</button><button type="button" class="q" id="dreset">Start blank</button></div>
+<div id="dwrap"><canvas id="dflat" tabindex="0" role="application" aria-label="Flat wrap template. Select an item, then use the arrow keys to move it"></canvas><div id="dmarks"><span>Back</span><span>Front</span><span>Back</span></div></div><p class="note" style="margin-top:8px">Drag to move. Pull the pink dot to resize and turn. Keep words inside the dashed line.</p></div>
+<div class="card" id="dcupbox"><canvas id="dcup" tabindex="0" role="img" aria-label="Your design on a tumbler. Drag or use the arrow keys to turn it"></canvas><div class="bar"><button type="button" class="q" id="dfront">Front</button><button type="button" class="q" id="dback">Back</button><button type="button" class="q" id="dspin">Spin</button></div></div></div>
+<div class="card" id="dtools"><div class="bar" id="dtabs"><button type="button" class="q" data-t="designs">Designs</button><button type="button" class="q" data-t="photo">Photos</button><button type="button" class="q" data-t="text">Text</button><button type="button" class="q" data-t="stick">Stickers</button></div>
+<div data-p="designs"><div class="bgs" id="dbgs"></div><p style="font-weight:700;margin:16px 0 8px">Or a plain color</p><div class="bar" id="dbc"></div></div>
+<div data-p="photo" hidden><label class="up">Upload a photo or design<input type="file" id="dfile" accept="image/png,image/jpeg,image/webp" multiple></label><p class="note" style="margin-top:10px">For a full design of your own, upload it here and tap "Fill the whole wrap". Best size: 2790 by 2460 pixels. Your pictures stay on your device in this demo.</p></div>
+<div data-p="text" hidden><button type="button" id="dtadd">Add text</button><p class="note" style="margin-top:10px">Names, dates, quotes or a business name.</p></div>
+<div data-p="stick" hidden><div class="bgs" id="dstk"></div></div>
+<div><p style="font-weight:700;margin-bottom:8px">On your design</p><div class="chips" id="dlist"></div><p class="note" id="dnone">Nothing yet. Add a photo, text or a sticker.</p></div>
+<div id="dedit" hidden><div id="dtx" style="display:grid;gap:12px"><label for="dtext">Words<textarea id="dtext" rows="2" maxlength="80"></textarea></label><div class="chips" id="dfonts"></div><label class="chk"><input type="checkbox" id="dout">Outline around the letters</label></div>
+<div class="bar" id="dcol"><span id="dlc" class="bar"></span></div>
+<div class="two"><label for="dsize">Size<input type="range" id="dsize" min="-42" max="42" step="1"></label><label for="drot">Turn<input type="range" id="drot" min="-180" max="180" step="1"></label></div>
+<div class="bar"><button type="button" class="q" id="dfill">Fill the whole wrap</button><button type="button" class="q" id="dbk">Move to back</button><button type="button" class="q" id="dup">Bring forward</button><button type="button" class="q" id="ddown">Send behind</button><button type="button" class="q" id="ddup">Copy</button><button type="button" class="q" id="ddel">Delete</button></div></div>
+<p id="dwarn" role="status" hidden></p></div>
+<form class="card" id="dform"><label class="chk"><input type="checkbox" id="dok" required>I checked my design, and I have permission to use these pictures.</label><button type="button" class="alt" id="dsave" style="background:var(--blush)">Save print file</button><button>Add to bag, GY$4,500</button></form></section>
 <style>
 #personalize{background:var(--deep);color:#fff;display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(24px,5vw,64px);align-items:center}
 #stage{background:var(--sky);border-radius:28px;width:100%;height:auto}#personalize form{display:grid;gap:18px}#personalize p{color:#e3f0ff}
@@ -139,7 +175,7 @@ dialog{border:0;padding:24px;width:min(420px,100vw);max-width:none;height:100dvh
 #fab{width:68px;height:68px;padding:0;background:#fff;border:3px solid var(--pink);box-shadow:0 6px 20px #14264a40}#fab:hover{background:var(--blush)}#fab{overflow:hidden;background:var(--sky)}#fab:hover{background:#a9d8ff}#fab svg{width:100%;height:100%}#fab .hand{animation:none}
 @keyframes pop{from{scale:.6;opacity:0}}footer.band{padding-bottom:104px}#toast{bottom:98px}
 </style>
-<aside id="greet" aria-label="Welcome and chat"><div id="hi" hidden><button id="hx" aria-label="Close greeting">&times;</button><svg class="lisa" viewBox="0 0 1250 969" role="img" aria-label="Cartoon shopkeeper waving and holding a gift"></svg><p>Welcome to Ellie's Ville! Looking for a gift?</p><a class="btn" href="#shop">Shop gifts</a><a class="btn alt" href="#personalize">Personalize one</a><a class="btn alt" href="https://wa.me/5926497207?text=Hi%20Ellie%27s%20Ville%21%20I%27d%20like%20help%20choosing%20a%20gift." target="_blank" rel="noopener">Chat on WhatsApp</a><span class="note" style="text-align:center">We reply 8am to 4pm</span></div>
+<aside id="greet" aria-label="Welcome and chat"><div id="hi" hidden><button id="hx" aria-label="Close greeting">&times;</button><svg class="lisa" viewBox="0 0 1250 969" role="img" aria-label="Cartoon shopkeeper waving and holding a gift"></svg><p>Welcome to Ellie's Ville! Looking for a gift?</p><a class="btn" href="#shop">Shop gifts</a><a class="btn alt" href="#design">Design your own</a><a class="btn alt" href="https://wa.me/5926497207?text=Hi%20Ellie%27s%20Ville%21%20I%27d%20like%20help%20choosing%20a%20gift." target="_blank" rel="noopener">Chat on WhatsApp</a><span class="note" style="text-align:center">We reply 8am to 4pm</span></div>
 <button id="fab" aria-label="Open greeting and chat" aria-expanded="false" aria-controls="hi"><svg class="lisa" viewBox="345 30 640 640" aria-hidden="true"></svg></button></aside>
 <dialog id="zoom" aria-label="Product photo"><img id="zi" alt=""><button type="button" class="alt">Close</button></dialog>
 <div id="toast" role="status"></div>
@@ -148,7 +184,7 @@ const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#
 const B='#0a78e3',P='#d6167c',Y='#ffd35c',L='#8cc8ff',W='#ffffff';
 const PK='#ffe0ee',SK='#d5ecff',YL='#fff0c9',HD='Home and desk',DW='Drinkware',WC='Wear and carry';
 // art, name, group, price in GYD (0 = ask), color, background, detail
-const G=[['tumbler','20oz tumbler',DW,4500,B,YL,'5 sample designs'],['cup','Glass cup',DW,0,L,PK,'With bamboo lid'],['key','Keychain',WC,1000,B,PK,'Double-sided'],['magnet','Fridge magnet',HD,700,P,YL],['slate','Photo slate',HD,3000,L,PK],['tee','T-shirt',WC,5000,P,SK],['tumbler30','30oz tumbler',DW,6000,P,SK],['pouch','Tote with pouch',WC,3500,B,PK],['hat','Hat',WC,2500,B,YL],['wallet','Wallet',WC,3500,P,SK],['puzzle','Puzzle',HD,2000,P,YL],['pad','Mousepad',HD,1600,B,PK],['coaster','Coasters',HD,800,P,SK],['fresh','Air freshener',HD,600,P,SK],['box','Gift package',"Packages",0,L,PK,'Made to order'],['tote','Something else?','Custom',0,Y,SK,'Tell us your idea']];
+const G=[['tumbler','20oz tumbler',DW,4500,B,YL,'5 samples, or <a href="#design">design your own</a>'],['cup','Glass cup',DW,0,L,PK,'With bamboo lid'],['key','Keychain',WC,1000,B,PK,'Double-sided'],['magnet','Fridge magnet',HD,700,P,YL],['slate','Photo slate',HD,3000,L,PK],['tee','T-shirt',WC,5000,P,SK],['tumbler30','30oz tumbler',DW,6000,P,SK],['pouch','Tote with pouch',WC,3500,B,PK],['hat','Hat',WC,2500,B,YL],['wallet','Wallet',WC,3500,P,SK],['puzzle','Puzzle',HD,2000,P,YL],['pad','Mousepad',HD,1600,B,PK],['coaster','Coasters',HD,800,P,SK],['fresh','Air freshener',HD,600,P,SK],['box','Gift package',"Packages",0,L,PK,'Made to order'],['tote','Something else?','Custom',0,Y,SK,'Tell us your idea']];
 const art=(id,c,bg)=>`<svg viewBox="0 0 200 200" aria-hidden="true" style="--c:${c};background:${bg||'none'}"><use href="#${id}"/></svg>`;
 // villa
 $('win').innerHTML=[180,780].map((x,k)=>`<path d="M${x} 540V390a120 100 0 0 1 240 0v150z" fill="#0759ad"/><path d="M${x+12} 528V390a108 88 0 0 1 216 0v138z" fill="url(#glow)"/><path d="M${x+12} 440h216v9H${x+12}zM${x-8} 536h256v14H${x-8}z" fill="#fff"/>`+(k?[['pouch',P],['hat',B],['coaster',P],['box',L],['tee',B],['tumbler',P]]:[['tumbler30',P],['puzzle',P],['tote',Y],['tee',P],['box',Y],['wallet',B]]).map(([i,c],j)=>`<use href="#${i}" x="${x+20+j%3*68}" y="${j<3?374:456}" width="${j<3?66:72}" height="${j<3?66:72}" style="--c:${c}"/>`).join('')).join('');
@@ -171,8 +207,8 @@ const shot=g=>PH[g[0]]?`<div class="ph"><div class="rail" tabindex="0" role="gro
 const grid=()=>$('grid').innerHTML=G.map((g,i)=>cat!='All'&&g[2]!=cat?'':`<article>${shot(g)}<h3>${g[1]}</h3><span class="note">${g[6]||g[2]}</span><b>${g[3]?gy(g[3]):'Price on request'}</b>${g[3]?`<button data-i="${i}" aria-label="Add ${g[1]} to bag">Add to bag</button>`:'<a class="btn alt" href="#contact">Ask us</a>'}</article>`).join('');
 press($('cats'),['All',HD,DW,WC].map(c=>[c,c]),cat,v=>{cat=v;grid()});grid();
 let tm;const say=t=>{$('toast').textContent=t;clearTimeout(tm);tm=setTimeout(()=>$('toast').textContent='',2600)};
-const draw=()=>{$('n').textContent=bag.length;$('list').innerHTML=bag.map((b,i)=>`<li>${PH[b.id]&&!b.m?`<img src="photos/${PH[b.id][0][0]}.webp" alt="" width="64" height="64" style="border-radius:12px">`:art(b.id,b.c)}<span><b>${esc(b.t)}</b>${b.m?`<br>“${esc(b.m)}”`:''}<br>${gy(b.p)}</span><button data-i="${i}" aria-label="Remove ${esc(b.t)}">Remove</button></li>`).join('')||'<li style="display:block">Your bag is empty. Add a gift to get started.</li>';$('tot').textContent=bag.length?'Total '+gy(bag.reduce((s,b)=>s+b.p,0)):'';$('chk').disabled=!bag.length;$('chk').style.opacity=bag.length?1:.45;save()};
-const add=b=>{bag.push(b);draw();say(b.t+' added to your bag')};
+const draw=()=>{$('n').textContent=bag.length;$('list').innerHTML=bag.map((b,i)=>`<li>${b.img?`<img src="${esc(b.img)}" alt="" width="64" height="64" style="border-radius:12px">`:PH[b.id]&&!b.m?`<img src="photos/${PH[b.id][0][0]}.webp" alt="" width="64" height="64" style="border-radius:12px">`:art(b.id,b.c)}<span><b>${esc(b.t)}</b>${b.m?`<br>“${esc(b.m)}”`:''}<br>${gy(b.p)}</span><button data-i="${i}" aria-label="Remove ${esc(b.t)}">Remove</button></li>`).join('')||'<li style="display:block">Your bag is empty. Add a gift to get started.</li>';$('tot').textContent=bag.length?'Total '+gy(bag.reduce((s,b)=>s+b.p,0)):'';$('chk').disabled=!bag.length;$('chk').style.opacity=bag.length?1:.45;save()};
+const add=b=>{bag.push(b);draw();say(b.t+' added to your bag')};window.EV={add,say};
 const zoom=f=>{const q=Object.values(PH).flat().find(p=>p[0]==f);$('zi').src=`photos/${f}.webp`;$('zi').alt=q[1];$('zoom').showModal()};
 $('zoom').onclick=e=>{if(e.target.id!='zi')$('zoom').close()};
 document.addEventListener('click',e=>{const p=e.target.closest('.pic'),a=e.target.closest('.ar');if(p)zoom(p.dataset.pic);if(a){const l=a.parentNode.firstChild,n=l.children.length,k=(Math.round(l.scrollLeft/l.clientWidth)+ +a.dataset.d+n)%n;l.scrollTo({left:k*l.clientWidth,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}});
@@ -181,7 +217,7 @@ $('list').onclick=e=>{const i=e.target.dataset.i;if(i){bag.splice(i,1);draw()}};
 $('bag').onclick=()=>$('dlg').showModal();$('x').onclick=()=>$('dlg').close();$('dlg').onclick=e=>{if(e.target===$('dlg'))$('dlg').close()};
 $('chk').onclick=()=>{$('dlg').close();say('Checkout opens here on the real site')};
 // personalizer
-const I={tee:['T-shirt',200,190,100],tumbler:['20oz tumbler',199,205,78],pouch:['Tote',171,196,118],hat:['Hat',200,176,105]};
+const I={tee:['T-shirt',200,190,100],pouch:['Tote',171,196,118],hat:['Hat',200,176,105]};
 const stage=()=>{const t=$('nm').value.trim(),[,x,y,w]=I[it],s=Math.min(46,w/Math.max(t.length,2)*1.75);$('stage').innerHTML=`<ellipse cx="200" cy="322" rx="135" ry="14" fill="#14264a" opacity=".14"/><use href="#${it}" x="50" y="25" width="300" height="300" style="--c:${C[col][0]}"/><text x="${x}" y="${y}" text-anchor="middle" font-family="League Spartan,sans-serif" font-weight="700" font-size="${s}" fill="${C[col][2]}"></text>`;$('stage').lastChild.textContent=t;save()};
 const picks=()=>{press($('items'),Object.keys(I).map(k=>[k,I[k][0]]),it,v=>{it=v;stage()});press($('cols'),C.map((c,i)=>[i,'',`aria-label="${c[1]}" style="background:${c[0]}"`]),col,v=>{col=+v;stage()})};
 $('nm').oninput=()=>stage();$('pf').onsubmit=e=>{e.preventDefault();const g=G.find(g=>g[0]==it);add({id:it,t:'Personalized '+I[it][0].replace(/^T(?=ote)/,'t').replace('Hat','hat'),p:g[3],c:C[col][0],m:$('nm').value.trim()})};
@@ -200,4 +236,4 @@ function save(){hot?.snapshot?.(()=>({bag,it,col,f:F.map(i=>$(i).value)}))}
 document.addEventListener('input',save);
 const start=d=>{if(d?.f){bag=d.bag||[];it=I[d.it]?d.it:'tee';col=C[d.col]?d.col:0;d.f.forEach((v,i)=>$(F[i]).value=v)}picks();stage();draw()};
 hot?.ready?hot.ready(start):start(hot?.data);
-}</script></body></html>
+}</script><script src="designer.js"></script></body></html>

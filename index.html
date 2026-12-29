@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Ellie's Ville shop demo</title>
-<meta name="claude:search" content="Website demo for Ellie's Ville, a custom gift shop. Visitors browse 13 gifts with prices, add them to a bag, preview a name on a shirt, tote, tumbler or hat, fill in a request form, or open a WhatsApp chat from a waving cartoon shopkeeper in the corner. It opens on an illustrated villa storefront in blue and fuchsia. Also a gift shop homepage mockup.">
+<meta name="claude:search" content="Website demo for Ellie's Ville, a custom gift shop. Visitors browse gifts with prices and photos, add them to a bag, preview a name on a shirt, tote, tumbler or hat, fill in a request form, or open a WhatsApp chat from a waving cartoon shopkeeper in the corner. It opens on an illustrated villa storefront in blue and fuchsia. Also a gift shop homepage mockup.">
 <meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@600;700&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -76,11 +76,15 @@ nav{display:flex;gap:4px;margin-left:auto;overflow-x:auto}nav a{flex:none;paddin
 <style>
 .top{display:flex;flex-wrap:wrap;gap:16px;align-items:end;justify-content:space-between;margin-bottom:24px}.chips{display:flex;flex-wrap:wrap;gap:8px}
 .chips button{background:var(--blush);color:var(--ink);padding:0 16px}.chips [aria-pressed=true]{background:var(--deep);color:#fff}
-#grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:32px 18px}#grid article{display:grid;grid-template-rows:auto auto auto 1fr auto;align-content:start}#grid svg{width:100%;height:auto;border-radius:20px;padding:10%}
+#grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 18px}#grid article{display:grid;grid-template-rows:auto auto auto 1fr auto;align-content:start}#grid svg{width:100%;height:auto;border-radius:20px;padding:10%}
 #grid h3{margin:14px 0 2px;font-size:20px}#grid b{font-size:18px;margin:6px 0 12px}#grid .alt{background:var(--blush)}#grid .alt:hover{background:#ffdcec}#grid button,#grid .btn{padding:0 10px}
-@media(max-width:1020px){#grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:640px){#grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 12px}#grid article:nth-child(15){grid-column:span 2;grid-template:auto auto 1fr auto/110px 1fr;gap:0 16px}#grid article:nth-child(15) svg{grid-row:1/5}#grid article:nth-child(15) h3{margin-top:0}}
+@media(max-width:860px){#grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 12px}}
+.ph{position:relative}.rail{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:20px;scrollbar-width:none}.rail::-webkit-scrollbar{display:none}
+.pic,#grid .pic{flex:0 0 100%;padding:0;min-height:0;background:none;border-radius:0;scroll-snap-align:start;scroll-snap-stop:always;cursor:zoom-in}.pic img{width:100%;height:auto;aspect-ratio:1;object-fit:cover}
+#grid .ar{position:absolute;bottom:8px;right:8px;width:44px;min-height:44px;padding:0;background:#fff;color:var(--deep);font-size:26px}#grid .ar[data-d="-1"]{right:auto;left:8px}#grid .ar:hover{background:var(--blush)}
+#zoom{margin:auto;width:min(92vw,86vh,800px);height:auto;padding:0;border-radius:24px;overflow:hidden}#zoom img{width:100%;height:auto}#zoom button{position:absolute;top:12px;right:12px}
 </style>
-<section class="band" id="shop"><div class="top"><div><h2>Shop gifts</h2><p class="note" style="margin-top:8px">One standard price per item, in Guyana dollars. Drawings stand in until the product photos arrive.</p></div><div class="chips" id="cats"></div></div><div id="grid"></div></section>
+<section class="band" id="shop"><div class="top"><div><h2>Shop gifts</h2><p class="note" style="margin-top:8px">One standard price per item, in Guyana dollars. Drawings stand in where photos are still to come.</p></div><div class="chips" id="cats"></div></div><div id="grid"></div></section>
 
 <style>
 #personalize{background:var(--deep);color:#fff;display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(24px,5vw,64px);align-items:center}
@@ -97,8 +101,8 @@ fieldset{border:0;padding:0;margin:0}legend{font-weight:700;margin-bottom:8px;pa
 <style>
 #sv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:28px;gap:20px}#sv div{border-radius:200px 200px 24px 24px;padding:44px 26px 32px;text-align:center;background:#fff}#sv svg{width:120px;height:120px;margin:0 auto 14px}#sv p{margin:8px auto 0}
 @media(max-width:760px){#sv{grid-template-columns:minmax(0,1fr)}#sv div{border-radius:24px;display:grid;grid-template-columns:84px 1fr;gap:0 16px;text-align:left;padding:18px}#sv svg{width:84px;height:84px;grid-row:1/3;margin:0}#sv h3{align-self:end}}
-#gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(130px,17vw,220px);gap:12px;margin-top:24px}#gal svg{width:100%;height:100%;border-radius:18px;padding:6%}#gal svg:first-child{grid-area:span 2/span 2}#gal svg:nth-child(4){grid-column:span 2}
-@media(max-width:600px){#gal{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(130px,22.5vw,291px);gap:12px;margin-top:24px}#gal .pic{border-radius:18px;overflow:hidden;width:100%;height:100%}#gal img{height:100%}#gal .pic:first-child{grid-area:span 2/span 2}#gal .pic:nth-child(4){grid-column:span 2}#gal .pic:nth-child(4) img{object-position:50% 52%}
+@media(max-width:600px){#gal{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:44vw}}
 #about{background:var(--pink);color:#fff;display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(24px,5vw,64px);align-items:center}#about p{margin-top:14px;font-size:17px}
 #vid{background:var(--sky);border-radius:28px;aspect-ratio:16/9;display:grid;place-content:center;justify-items:center;gap:10px;color:var(--ink);font-weight:700;text-align:center;padding:12px}#vid img{width:min(46%,190px)}
 @media(max-width:760px){#about{grid-template-columns:minmax(0,1fr)}}
@@ -107,7 +111,7 @@ fieldset{border:0;padding:0;margin:0}legend{font-weight:700;margin-bottom:8px;pa
 <div><svg style="--c:#8cc8ff"><use href="#slate"/></svg><h3>Custom gifts</h3><p>Names and messages added to everyday favorites.</p></div>
 <div><svg style="--c:#8cc8ff"><use href="#box"/></svg><h3>Gift packages</h3><p>Pieces picked to go together, wrapped and ready.</p></div>
 <div><svg style="--c:#ffd35c"><use href="#tote"/></svg><h3>Shop favorites</h3><p>Ready-made gifts for when you need one soon.</p></div></div></section>
-<section class="band" id="gallery"><h2>From the shop</h2><p class="note" style="margin-top:8px">Sample artwork. Photos of real orders go here.</p><div id="gal"></div></section>
+<section class="band" id="gallery"><h2>From the shop</h2><p class="note" style="margin-top:8px">A few pieces we've made. Tap one for a closer look.</p><div id="gal"></div></section>
 <section class="band" id="about"><div><h2>Welcome to the Ville</h2><p>Ellie's Ville is a gift shop for every age. We customize products, sell ready-made items and put together gift packages.</p><p>Tell us who it's for, and we'll help you make it theirs.</p></div><div id="vid"><img src="mark.png" alt="">Animated shop video goes here</div></section>
 
 <style>
@@ -137,13 +141,14 @@ dialog{border:0;padding:24px;width:min(420px,100vw);max-width:none;height:100dvh
 </style>
 <aside id="greet" aria-label="Welcome and chat"><div id="hi" hidden><button id="hx" aria-label="Close greeting">&times;</button><svg class="lisa" viewBox="0 0 1250 969" role="img" aria-label="Cartoon shopkeeper waving and holding a gift"></svg><p>Welcome to Ellie's Ville! Looking for a gift?</p><a class="btn" href="#shop">Shop gifts</a><a class="btn alt" href="#personalize">Personalize one</a><a class="btn alt" href="https://wa.me/5926497207?text=Hi%20Ellie%27s%20Ville%21%20I%27d%20like%20help%20choosing%20a%20gift." target="_blank" rel="noopener">Chat on WhatsApp</a><span class="note" style="text-align:center">We reply 8am to 4pm</span></div>
 <button id="fab" aria-label="Open greeting and chat" aria-expanded="false" aria-controls="hi"><svg class="lisa" viewBox="345 30 640 640" aria-hidden="true"></svg></button></aside>
+<dialog id="zoom" aria-label="Product photo"><img id="zi" alt=""><button type="button" class="alt">Close</button></dialog>
 <div id="toast" role="status"></div>
 <script>{
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),gy=n=>'GY$'+n.toLocaleString('en-US');
 const B='#0a78e3',P='#d6167c',Y='#ffd35c',L='#8cc8ff',W='#ffffff';
 const PK='#ffe0ee',SK='#d5ecff',YL='#fff0c9',HD='Home and desk',DW='Drinkware',WC='Wear and carry';
 // art, name, group, price in GYD (0 = ask), color, background, detail
-const G=[['slate','Photo slate',HD,3000,L,PK],['tee','T-shirt',WC,5000,P,SK],['tumbler','20oz tumbler',DW,4500,B,YL],['tumbler30','30oz tumbler',DW,6000,P,SK],['pouch','Tote with pouch',WC,3500,B,PK],['hat','Hat',WC,2500,B,YL],['wallet','Wallet',WC,3500,P,SK],['key','Keychain',WC,1000,B,PK,'Double-sided'],['puzzle','Puzzle',HD,2000,P,YL],['pad','Mousepad',HD,1600,B,PK],['coaster','Coasters',HD,800,P,SK],['magnet','Fridge magnet',HD,700,P,YL],['fresh','Air freshener',HD,600,P,SK],['box','Gift package',"Packages",0,L,PK,'Made to order'],['tote','Something else?','Custom',0,Y,SK,'Tell us your idea']];
+const G=[['tumbler','20oz tumbler',DW,4500,B,YL,'5 sample designs'],['cup','Glass cup',DW,0,L,PK,'With bamboo lid'],['key','Keychain',WC,1000,B,PK,'Double-sided'],['magnet','Fridge magnet',HD,700,P,YL],['slate','Photo slate',HD,3000,L,PK],['tee','T-shirt',WC,5000,P,SK],['tumbler30','30oz tumbler',DW,6000,P,SK],['pouch','Tote with pouch',WC,3500,B,PK],['hat','Hat',WC,2500,B,YL],['wallet','Wallet',WC,3500,P,SK],['puzzle','Puzzle',HD,2000,P,YL],['pad','Mousepad',HD,1600,B,PK],['coaster','Coasters',HD,800,P,SK],['fresh','Air freshener',HD,600,P,SK],['box','Gift package',"Packages",0,L,PK,'Made to order'],['tote','Something else?','Custom',0,Y,SK,'Tell us your idea']];
 const art=(id,c,bg)=>`<svg viewBox="0 0 200 200" aria-hidden="true" style="--c:${c};background:${bg||'none'}"><use href="#${id}"/></svg>`;
 // villa
 $('win').innerHTML=[180,780].map((x,k)=>`<path d="M${x} 540V390a120 100 0 0 1 240 0v150z" fill="#0759ad"/><path d="M${x+12} 528V390a108 88 0 0 1 216 0v138z" fill="url(#glow)"/><path d="M${x+12} 440h216v9H${x+12}zM${x-8} 536h256v14H${x-8}z" fill="#fff"/>`+(k?[['pouch',P],['hat',B],['coaster',P],['box',L],['tee',B],['tumbler',P]]:[['tumbler30',P],['puzzle',P],['tote',Y],['tee',P],['box',Y],['wallet',B]]).map(([i,c],j)=>`<use href="#${i}" x="${x+20+j%3*68}" y="${j<3?374:456}" width="${j<3?66:72}" height="${j<3?66:72}" style="--c:${c}"/>`).join('')).join('');
@@ -157,11 +162,20 @@ for(const s of document.querySelectorAll('.lisa'))s.innerHTML='<image href="lisa
 // shop
 let cat='All',bag=[],it='tee',col=0;const C=[[B,'Blue',W],[P,'Fuchsia',W],[Y,'Yellow','#14264a'],[W,'White',P]];
 const press=(el,a,cur,f)=>{el.innerHTML=a.map(([v,t,s])=>`<button type="button" data-v="${v}" aria-pressed="${v==cur}" ${s||''}>${t}</button>`).join('');el.onclick=e=>{const b=e.target.closest('button');if(b){for(const o of el.children)o.setAttribute('aria-pressed',o===b);f(b.dataset.v)}}};
-const grid=()=>$('grid').innerHTML=G.map((g,i)=>cat!='All'&&g[2]!=cat?'':`<article>${art(g[0],g[4],g[5])}<h3>${g[1]}</h3><span class="note">${g[6]||g[2]}</span><b>${g[3]?gy(g[3]):'Price on request'}</b>${g[3]?`<button data-i="${i}" aria-label="Add ${g[1]} to bag">Add to bag</button>`:'<a class="btn alt" href="#contact">Ask us</a>'}</article>`).join('');
+// real photos by product; anything not listed keeps its drawing
+const PH={tumbler:[['tumbler-nails','20oz tumbler with a pink nail art business design'],['tumbler-believe','20oz tumbler with a portrait and Believe in Yourself messages'],['tumbler-collage','20oz tumbler with a pink photo collage, crown and butterflies'],['tumbler-hustle','20oz tumbler with a city sunset and Hustle design'],['tumbler-world','20oz tumbler with a World Boss globe design']],
+cup:[['cup-teacher','Purple glass cup that says A Great Teacher makes a difference'],['cup-butterfly','Lavender glass cup with butterflies and a crown'],['cup-inspire','Purple glass cup with a woman in a pink blazer'],['cup-mama','Clear glass cup with a Mama design'],['cup-selflove','Frosted glass cup with pink bows and affirmations']],
+key:[['keychains-teachers','Three personalized teacher keychains on hooks']],magnet:[['magnets-teachers','Two colorful teacher magnets on a blue fridge']]};
+const pic=([f,a])=>`<button type="button" class="pic" data-pic="${f}" aria-label="Enlarge photo: ${a}"><img src="photos/${f}.webp" width="800" height="800" loading="lazy" alt="${a}"></button>`;
+const shot=g=>PH[g[0]]?`<div class="ph"><div class="rail" tabindex="0" role="group" aria-label="${g[1]} photos">${PH[g[0]].map(pic).join('')}</div>${PH[g[0]].length>1?`<button type="button" class="ar" data-d="-1" aria-label="Previous ${g[1]} photo">&#8249;</button><button type="button" class="ar" data-d="1" aria-label="Next ${g[1]} photo">&#8250;</button>`:''}</div>`:art(g[0],g[4],g[5]);
+const grid=()=>$('grid').innerHTML=G.map((g,i)=>cat!='All'&&g[2]!=cat?'':`<article>${shot(g)}<h3>${g[1]}</h3><span class="note">${g[6]||g[2]}</span><b>${g[3]?gy(g[3]):'Price on request'}</b>${g[3]?`<button data-i="${i}" aria-label="Add ${g[1]} to bag">Add to bag</button>`:'<a class="btn alt" href="#contact">Ask us</a>'}</article>`).join('');
 press($('cats'),['All',HD,DW,WC].map(c=>[c,c]),cat,v=>{cat=v;grid()});grid();
 let tm;const say=t=>{$('toast').textContent=t;clearTimeout(tm);tm=setTimeout(()=>$('toast').textContent='',2600)};
-const draw=()=>{$('n').textContent=bag.length;$('list').innerHTML=bag.map((b,i)=>`<li>${art(b.id,b.c)}<span><b>${esc(b.t)}</b>${b.m?`<br>“${esc(b.m)}”`:''}<br>${gy(b.p)}</span><button data-i="${i}" aria-label="Remove ${esc(b.t)}">Remove</button></li>`).join('')||'<li style="display:block">Your bag is empty. Add a gift to get started.</li>';$('tot').textContent=bag.length?'Total '+gy(bag.reduce((s,b)=>s+b.p,0)):'';$('chk').disabled=!bag.length;$('chk').style.opacity=bag.length?1:.45;save()};
+const draw=()=>{$('n').textContent=bag.length;$('list').innerHTML=bag.map((b,i)=>`<li>${PH[b.id]&&!b.m?`<img src="photos/${PH[b.id][0][0]}.webp" alt="" width="64" height="64" style="border-radius:12px">`:art(b.id,b.c)}<span><b>${esc(b.t)}</b>${b.m?`<br>“${esc(b.m)}”`:''}<br>${gy(b.p)}</span><button data-i="${i}" aria-label="Remove ${esc(b.t)}">Remove</button></li>`).join('')||'<li style="display:block">Your bag is empty. Add a gift to get started.</li>';$('tot').textContent=bag.length?'Total '+gy(bag.reduce((s,b)=>s+b.p,0)):'';$('chk').disabled=!bag.length;$('chk').style.opacity=bag.length?1:.45;save()};
 const add=b=>{bag.push(b);draw();say(b.t+' added to your bag')};
+const zoom=f=>{const q=Object.values(PH).flat().find(p=>p[0]==f);$('zi').src=`photos/${f}.webp`;$('zi').alt=q[1];$('zoom').showModal()};
+$('zoom').onclick=e=>{if(e.target.id!='zi')$('zoom').close()};
+document.addEventListener('click',e=>{const p=e.target.closest('.pic'),a=e.target.closest('.ar');if(p)zoom(p.dataset.pic);if(a){const l=a.parentNode.firstChild,n=l.children.length,k=(Math.round(l.scrollLeft/l.clientWidth)+ +a.dataset.d+n)%n;l.scrollTo({left:k*l.clientWidth,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}});
 $('grid').onclick=e=>{const i=e.target.dataset.i;if(i){const g=G[i];add({id:g[0],t:g[1],p:g[3],c:g[4]})}};
 $('list').onclick=e=>{const i=e.target.dataset.i;if(i){bag.splice(i,1);draw()}};
 $('bag').onclick=()=>$('dlg').showModal();$('x').onclick=()=>$('dlg').close();$('dlg').onclick=e=>{if(e.target===$('dlg'))$('dlg').close()};
@@ -172,7 +186,7 @@ const stage=()=>{const t=$('nm').value.trim(),[,x,y,w]=I[it],s=Math.min(46,w/Mat
 const picks=()=>{press($('items'),Object.keys(I).map(k=>[k,I[k][0]]),it,v=>{it=v;stage()});press($('cols'),C.map((c,i)=>[i,'',`aria-label="${c[1]}" style="background:${c[0]}"`]),col,v=>{col=+v;stage()})};
 $('nm').oninput=()=>stage();$('pf').onsubmit=e=>{e.preventDefault();const g=G.find(g=>g[0]==it);add({id:it,t:'Personalized '+I[it][0].replace(/^T(?=ote)/,'t').replace('Hat','hat'),p:g[3],c:C[col][0],m:$('nm').value.trim()})};
 $('cf').onsubmit=e=>{e.preventDefault();e.target.reset();save();say('Demo only: nothing was sent')};$('ef').onsubmit=e=>{e.preventDefault();e.target.reset();save();say('Demo only: nobody was signed up')};
-$('gal').innerHTML=[['box',Y,'#d5ecff'],['tumbler30',P,'#fff0c9'],['tee',B,'#ffe0ee'],['wallet',B,'#fbc4dd'],['puzzle',P,'#d5ecff'],['pouch',B,'#ffe0ee'],['hat',B,'#fff0c9'],['slate',L,'#ffe0ee']].map(a=>art(...a)).join('');
+$('gal').innerHTML=['magnets-teachers','cup-inspire','tumbler-nails','keychains-teachers','cup-butterfly','tumbler-believe','cup-teacher','cup-mama'].map(f=>pic(Object.values(PH).flat().find(p=>p[0]==f))).join('');
 // greeting: opens by itself once, then only when tapped
 const greet=o=>{$('hi').hidden=!o;document.body.classList.toggle('greeting',o);$('fab').classList.toggle('on',o);$('fab').setAttribute('aria-expanded',o);if(!o)try{localStorage.setItem('ev-greeted','1')}catch{}};
 let seen=false;try{seen=!!localStorage.getItem('ev-greeted')}catch{}

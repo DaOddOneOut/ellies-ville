@@ -1,9 +1,12 @@
-// Design your own 20oz tumbler.
-// Everything is placed in "units": 200 units = 1 inch on the printed wrap.
-// To match Lisa's own template, change WRAP_IN (width and height in inches) and SAFE_IN.
+// Design your own: 20oz tumbler and mousepad.
+// Everything is placed in "units": 200 units = 1 inch on the printed piece.
+// To match Lisa's own templates, change "inches" (width, height) and "price" here.
 {
-const WRAP_IN=[9.3,8.2],SAFE_IN=.25,DPI=300,PRICE=4500;
-const W=WRAP_IN[0]*200,H=WRAP_IN[1]*200,SAFE=SAFE_IN*200,TAU=Math.PI*2;
+const ITEMS={
+tumbler:{name:'20oz tumbler',inches:[9.3,8.2],price:4500,wrap:true,key:'ev-tumbler-1',view:[300,560],title:'Design your own tumbler',intro:'Pick a design or upload your own, then add photos and words. The flat template wraps all the way around a 20oz tumbler.'},
+pad:{name:'Mousepad',inches:[9.4,7.9],price:1600,wrap:false,key:'ev-pad-1',view:[380,350],title:'Design your own mousepad',intro:'Pick a design or upload your own, then add photos and words. The flat template is the top of the mousepad.'}};
+const SAFE=.25*200,DPI=300,TAU=Math.PI*2;
+let M='tumbler',W=0,H=0;const it=()=>ITEMS[M],seams=()=>it().wrap?[-W,0,W]:[0];
 const $=i=>document.getElementById(i),flat=$('dflat'),fx=flat.getContext('2d'),cup=$('dcup'),cx=cup.getContext('2d');
 const COL=[['#d6167c','Fuchsia'],['#0a78e3','Blue'],['#0759ad','Deep blue'],['#7a3fc0','Purple'],['#e0a92e','Gold'],['#e23b3b','Red'],['#14264a','Navy'],['#ffffff','White']];
 const FONT=[['League Spartan','Bold',700],['Pacifico','Script',400],['Playfair Display','Classic',700],['Caveat','Handwritten',700]];
@@ -32,21 +35,22 @@ hearts:['Sweet hearts',c=>{wash(c,'#e8338f','#c40f6d');const r=rng(21);for(let y
 marble:['Gold marble',c=>{c.fillStyle='#fdfbf9';c.fillRect(0,0,W,H);const r=rng(33);for(let i=0;i<16;i++){const y0=r()*H*1.3-H*.15,a=60+r()*120,p=r()*TAU,g=i%3==0;c.strokeStyle=g?'#d9a534':['#d9d5da','#ead2dd'][i%2];c.lineWidth=g?6+r()*7:14+r()*26;c.globalAlpha=g?.95:.55;c.beginPath();for(let x=-20;x<=W+20;x+=10){const t=x/W*TAU;c.lineTo(x,y0+Math.sin(t+p)*a+Math.sin(t*3+p*2)*a*.35+Math.sin(t*8+p)*9)}c.stroke()}c.globalAlpha=1}],
 stripe:['Shop stripes',c=>{c.fillStyle='#fff';c.fillRect(0,0,W,H);const n=24;for(let i=0;i<n;i+=2){c.fillStyle=i%4?'#8cc8ff':'#d6167c';c.fillRect(i*W/n,0,W/n,H)}c.fillStyle='#fffffff2';c.fillRect(0,H*.3,W,H*.4);c.fillStyle='#d6167c';c.fillRect(0,H*.3,W,10);c.fillRect(0,H*.7-10,W,10)}],
 plain:['Plain color',(c,k)=>{c.fillStyle=k;c.fillRect(0,0,W,H)}]};
-const cache={};const bgc=(id,k)=>{const n=id=='plain'?id+k:id;if(!cache[n]){const c=mk(W,H);BG[id][1](c.getContext('2d'),k);cache[n]=c}return cache[n]};
+const cache={};const bgc=(id,k)=>{const n=M+id+(id=='plain'?k:'');if(!cache[n]){const c=mk(W,H);BG[id][1](c.getContext('2d'),k);cache[n]=c}return cache[n]};
 
 /* ---------- state ---------- */
-const imgs={};let uid=1,sel=-1,guides=true,hist=[],at=-1,rot=0,tab='designs',spin=0;
-const starter=()=>({bg:'fly',bc:'#bfe2ff',L:[{t:'txt',text:'Grandma',f:1,c:'#7a3fc0',o:1,x:W/2,y:H*.47,s:1.25,r:-.05},{t:'txt',text:'loved every day',f:3,c:'#14264a',o:0,x:W/2,y:H*.565,s:.62,r:-.05}]});
-let S=starter();
+const imgs={};let uid=1,sel=-1,guides=true,hist=[],at=-1,mouse=true,rot=0,tab='designs',spin=0;
+const starter=k=>k=='pad'?{bg:'bloom',bc:'#bfe2ff',L:[{t:'txt',text:"Nia's Desk",f:1,c:'#d6167c',o:1,x:W/2,y:H*.46,s:1.7,r:-.05},{t:'txt',text:'good ideas live here',f:3,c:'#14264a',o:0,x:W/2,y:H*.63,s:.95,r:-.05}]}
+:{bg:'fly',bc:'#bfe2ff',L:[{t:'txt',text:'Grandma',f:1,c:'#7a3fc0',o:1,x:W/2,y:H*.47,s:1.25,r:-.05},{t:'txt',text:'loved every day',f:3,c:'#14264a',o:0,x:W/2,y:H*.565,s:.62,r:-.05}]};
+let S=null;const saved={};
 const copy=o=>JSON.parse(JSON.stringify(o));
 const setFont=(c,l)=>{const f=FONT[l.f];c.font=`${f[2]} 150px "${f[0]}",${l.f==1||l.f==3?'cursive':'sans-serif'}`;c.textAlign='center';c.textBaseline='middle'};
 const lines=l=>(l.text||' ').split('\n');
 const size=l=>{if(l.t=='img'){const i=imgs[l.i];return[400,i?400*i.h/i.w:400]}if(l.t=='stk')return[210,200];setFont(fx,l);return[Math.max(60,...lines(l).map(t=>fx.measureText(t).width))+30,lines(l).length*165+20]};
 const paint=(c,l)=>{const[w,h]=size(l);if(l.t=='img'){if(imgs[l.i])c.drawImage(imgs[l.i].el,-w/2,-h/2,w,h)}else if(l.t=='stk')STK[l.k][1](c,l.c);else{setFont(c,l);lines(l).forEach((t,i)=>{const y=(i-(lines(l).length-1)/2)*165;if(l.o){c.strokeStyle=l.c=='#ffffff'?'#14264a':'#fff';c.lineWidth=22;c.lineJoin='round';c.strokeText(t,0,y)}c.fillStyle=l.c;c.fillText(t,0,y)})}};
-const art=(c,k)=>{c.setTransform(k,0,0,k,0,0);c.drawImage(bgc(S.bg,S.bc),0,0,W,H);for(const l of S.L)for(const o of[-W,0,W]){const[w,h]=size(l),q=Math.hypot(w,h)/2*l.s;if(l.x+o+q<0||l.x+o-q>W)continue;c.save();c.translate(l.x+o,l.y);c.rotate(l.r);c.scale(l.s,l.s);paint(c,l);c.restore()}};
+const art=(c,k)=>{c.setTransform(k,0,0,k,0,0);c.drawImage(bgc(S.bg,S.bc),0,0,W,H);for(const l of S.L)for(const o of seams()){const[w,h]=size(l),q=Math.hypot(w,h)/2*l.s;if(l.x+o+q<0||l.x+o-q>W)continue;c.save();c.translate(l.x+o,l.y);c.rotate(l.r);c.scale(l.s,l.s);paint(c,l);c.restore()}};
 
 /* ---------- flat template ---------- */
-const tex=mk(1240,Math.round(1240*H/W)),tc=tex.getContext('2d');
+const tex=mk(1240,1000),tc=tex.getContext('2d');
 const px=()=>W/(flat.clientWidth||600); // units per css pixel
 const drawFlat=()=>{const d=Math.min(2,devicePixelRatio||1),w=Math.round((flat.clientWidth||600)*d);if(flat.width!=w){flat.width=w;flat.height=Math.round(w*H/W)}
  art(fx,w/W);const u=px();
@@ -54,8 +58,8 @@ const drawFlat=()=>{const d=Math.min(2,devicePixelRatio||1),w=Math.round((flat.c
  const l=S.L[sel];if(l){const[a,b]=size(l),w2=a*l.s/2,h2=b*l.s/2;fx.save();fx.translate(l.x,l.y);fx.rotate(l.r);fx.strokeStyle='#fff';fx.lineWidth=5*u;fx.strokeRect(-w2,-h2,w2*2,h2*2);fx.strokeStyle='#0759ad';fx.lineWidth=2*u;fx.strokeRect(-w2,-h2,w2*2,h2*2);fx.fillStyle='#d6167c';fx.strokeStyle='#fff';fx.lineWidth=3*u;fx.beginPath();fx.arc(w2,h2,12*u,0,TAU);fx.fill();fx.stroke();fx.restore()}};
 
 /* ---------- turning tumbler ---------- */
-const CW=300,CH=560;
-const drawCup=()=>{const d=2;if(cup.width!=CW*d){cup.width=CW*d;cup.height=CH*d}cx.setTransform(d,0,0,d,0,0);cx.clearRect(0,0,CW,CH);
+let CW=300,CH=560;
+const drawCup=()=>{const d=2;if(cup.width!=CW*d||cup.height!=CH*d){cup.width=CW*d;cup.height=CH*d}cx.setTransform(d,0,0,d,0,0);cx.clearRect(0,0,CW,CH);if(M=='pad')return drawPad();
  const bw=172,bh=bw*Math.PI*H/W,x0=(CW-bw)/2,y0=48,k=11,m=CW/2;
  cx.fillStyle='#14264a24';cx.beginPath();cx.ellipse(m+8,y0+bh+15,bw*.62,17,0,0,TAU);cx.fill();
  cx.fillStyle='#b9c4d4';cx.beginPath();cx.ellipse(m,y0+bh+5,bw/2-2,k,0,0,TAU);cx.fill();
@@ -64,23 +68,32 @@ const drawCup=()=>{const d=2;if(cup.width!=CW*d){cup.width=CW*d;cup.height=CH*d}
  cx.fillStyle=g;cx.beginPath();cx.ellipse(m,y0,bw/2,k,0,Math.PI,0,true);cx.lineTo(x0+bw,y0+bh);cx.ellipse(m,y0+bh,bw/2,k,0,0,Math.PI);cx.closePath();cx.fill();
  cx.strokeStyle='#d6167c';cx.lineWidth=9;cx.beginPath();cx.moveTo(m+22,y0-6);cx.lineTo(m+34,2);cx.stroke();
  cx.fillStyle='#8fa1bb';cx.beginPath();cx.ellipse(m,y0+3,bw/2+3,k+2,0,0,TAU);cx.fill();cx.fillStyle='#dfe8f3';cx.beginPath();cx.ellipse(m,y0-6,bw/2+3,k+2,0,0,TAU);cx.fill();cx.fillStyle='#b4c3d8';cx.beginPath();cx.ellipse(m,y0-5,bw/2-9,k-3,0,0,TAU);cx.fill()};
+// mousepad seen from a chair: each row of the design is drawn a little wider than the one above
+const drawPad=()=>{const m=CW/2,top=36,hh=262,wa=150,wb=182,x=q=>wa+(wb-wa)*q,c=16;
+ const edge=o=>{cx.beginPath();cx.moveTo(m-wa+c,top+o);cx.lineTo(m+wa-c,top+o);cx.quadraticCurveTo(m+wa,top+o,m+x(c/hh),top+c+o);cx.lineTo(m+x(1-c/hh),top+hh-c+o);cx.quadraticCurveTo(m+wb,top+hh+o,m+wb-c,top+hh+o);cx.lineTo(m-wb+c,top+hh+o);cx.quadraticCurveTo(m-wb,top+hh+o,m-x(1-c/hh),top+hh-c+o);cx.lineTo(m-x(c/hh),top+c+o);cx.quadraticCurveTo(m-wa,top+o,m-wa+c,top+o);cx.closePath()};
+ cx.fillStyle='#14264a1f';edge(14);cx.fill();cx.fillStyle='#1b2233';edge(6);cx.fill();
+ cx.save();edge(0);cx.clip();for(let y=0;y<hh;y+=.5){const q=y/hh,w=x(q);cx.drawImage(tex,0,Math.min(tex.height-1,(q*.93+q*q*.07)*tex.height),tex.width,1.6,m-w,top+y,w*2,.9)}
+ const g=cx.createLinearGradient(0,top,CW,top+hh);g.addColorStop(0,'#ffffff40');g.addColorStop(.5,'#ffffff00');g.addColorStop(1,'#0a1a3a1f');cx.fillStyle=g;cx.fillRect(0,0,CW,CH);cx.restore();
+ if(mouse){cx.save();cx.translate(m+132,top+186);cx.rotate(.12);cx.fillStyle='#14264a33';cx.beginPath();cx.ellipse(5,9,32,49,0,0,TAU);cx.fill();const w=cx.createLinearGradient(-30,-40,30,50);w.addColorStop(0,'#fff');w.addColorStop(1,'#cfd9e8');cx.fillStyle=w;cx.beginPath();cx.ellipse(0,0,30,47,0,0,TAU);cx.fill();cx.strokeStyle='#8fa1bb';cx.lineWidth=1.5;cx.beginPath();cx.moveTo(0,-46);cx.lineTo(0,-8);cx.moveTo(-29,-8);cx.quadraticCurveTo(0,-2,29,-8);cx.stroke();cx.fillStyle='#d6167c';cx.beginPath();cx.ellipse(0,-26,3.5,8,0,0,TAU);cx.fill();cx.restore()}};
 let queued=0,dirty=true;
 const redraw=(design=true)=>{dirty=dirty||design;if(!queued)queued=requestAnimationFrame(()=>{queued=0;drawFlat();if(dirty){art(tc,tex.width/W);dirty=false}drawCup()})};
 const calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
 const turnTo=a=>{cancelAnimationFrame(spin);const f=rot;let e=a-f;e=((e+Math.PI)%TAU+TAU)%TAU-Math.PI;if(calm()){rot=a;return redraw(false)}const t0=performance.now();const go=t=>{const q=Math.min(1,(t-t0)/600);rot=f+e*(1-(1-q)**3);redraw(false);if(q<1)spin=requestAnimationFrame(go)};spin=requestAnimationFrame(go)};
 $('dfront').onclick=()=>turnTo(0);$('dback').onclick=()=>turnTo(Math.PI);
+$('dmouse').onclick=e=>{mouse=!mouse;e.currentTarget.setAttribute('aria-pressed',mouse);redraw(false)};
 $('dspin').onclick=()=>{cancelAnimationFrame(spin);const f=rot,t0=performance.now();const go=t=>{const q=Math.min(1,(t-t0)/5000);rot=f+TAU*q;redraw(false);if(q<1)spin=requestAnimationFrame(go);else rot=f};if(calm())turnTo(rot+Math.PI/2);else spin=requestAnimationFrame(go)};
-let cd=null;cup.onpointerdown=e=>{cancelAnimationFrame(spin);cd=[e.clientX,rot];cup.setPointerCapture(e.pointerId)};cup.onpointermove=e=>{if(cd){rot=cd[1]-(e.clientX-cd[0])/cup.clientWidth*CW/86;redraw(false)}};cup.onpointerup=cup.onpointercancel=()=>cd=null;
-cup.onkeydown=e=>{const d={ArrowLeft:.2,ArrowRight:-.2}[e.key];if(d){e.preventDefault();rot+=d;redraw(false)}};
+let cd=null;cup.onpointerdown=e=>{if(M=='pad')return;cancelAnimationFrame(spin);cd=[e.clientX,rot];cup.setPointerCapture(e.pointerId)};cup.onpointermove=e=>{if(cd){rot=cd[1]-(e.clientX-cd[0])/cup.clientWidth*CW/86;redraw(false)}};cup.onpointerup=cup.onpointercancel=()=>cd=null;
+cup.onkeydown=e=>{if(M=='pad')return;const d={ArrowLeft:.2,ArrowRight:-.2}[e.key];if(d){e.preventDefault();rot+=d;redraw(false)}};
 
 /* ---------- history and saving on this device ---------- */
-const KEY='ev-tumbler-1';let st;
-const keep=()=>{clearTimeout(st);st=setTimeout(()=>{const I={};for(const l of S.L)if(l.t=='img'&&imgs[l.i])I[l.i]=imgs[l.i].src;try{localStorage.setItem(KEY,JSON.stringify({S,I}))}catch{}},500)};
+let st;
+const store=()=>{clearTimeout(st);if(!S)return;const I={};for(const l of S.L)if(l.t=='img'&&imgs[l.i])I[l.i]=imgs[l.i].src;try{localStorage.setItem(it().key,JSON.stringify({S,I}))}catch{}};
+const keep=()=>{clearTimeout(st);st=setTimeout(store,500)};
 const commit=()=>{hist=hist.slice(0,at+1);hist.push(copy(S));if(hist.length>60)hist.shift();at=hist.length-1;ui();redraw();keep()};
 const step=d=>{if(hist[at+d]){at+=d;S=copy(hist[at]);sel=Math.min(sel,S.L.length-1);ui();redraw();keep()}};
 $('dundo').onclick=()=>step(-1);$('dredo').onclick=()=>step(1);
 $('dreset').onclick=()=>{S={bg:'plain',bc:'#ffffff',L:[]};sel=-1;commit();note('Cleared. Undo brings your design back.')};
-$('dguide').onclick=e=>{guides=!guides;e.currentTarget.setAttribute('aria-pressed',guides);$('dmarks').hidden=!guides;redraw(false)};
+$('dguide').onclick=e=>{guides=!guides;e.currentTarget.setAttribute('aria-pressed',guides);$('dmarks').hidden=!guides||!it().wrap;redraw(false)};
 const note=t=>window.EV?.say(t);
 
 /* ---------- moving things on the template ---------- */
@@ -116,7 +129,8 @@ const sw=(cur,n)=>COL.map(([c,t])=>`<button type="button" class="sw" data-${n}="
 for(const b of document.querySelectorAll('#dtabs button'))b.onclick=()=>{tab=b.dataset.t;tabs()};
 const tabs=()=>{for(const b of document.querySelectorAll('#dtabs button'))b.setAttribute('aria-pressed',b.dataset.t==tab);for(const p of document.querySelectorAll('[data-p]'))p.hidden=p.dataset.p!=tab};
 $('dbgs').innerHTML=Object.keys(BG).filter(k=>k!='plain').map(k=>`<button type="button" class="bg" data-bg="${k}"><canvas width="186" height="164"></canvas>${BG[k][0]}</button>`).join('');
-for(const b of $('dbgs').children){b.firstChild.getContext('2d').drawImage(bgc(b.dataset.bg,'#bfe2ff'),0,0,186,164);b.onclick=()=>{S.bg=b.dataset.bg;commit()}}
+const thumbs=()=>{for(const b of $('dbgs').children)b.firstChild.getContext('2d').drawImage(bgc(b.dataset.bg,''),0,0,186,164)};
+for(const b of $('dbgs').children)b.onclick=()=>{S.bg=b.dataset.bg;commit()};
 $('dbc').onclick=e=>{const c=e.target.dataset.bc;if(c){S.bg='plain';S.bc=c;commit()}};
 $('dstk').innerHTML=Object.keys(STK).map(k=>`<button type="button" class="bg" data-k="${k}"><canvas width="120" height="100"></canvas>${STK[k][0]}</button>`).join('');
 for(const b of $('dstk').children){const c=b.firstChild.getContext('2d');c.translate(60,50);c.scale(.42,.42);STK[b.dataset.k][1](c,'#d6167c');b.onclick=()=>add({t:'stk',k:b.dataset.k,c:'#d6167c',s:1.2,x:W/2+(uid++%5-2)*110,y:H*.25})}
@@ -133,16 +147,16 @@ $('ddown').onclick=()=>{const l=S.L.splice(sel,1)[0];sel=Math.max(0,sel-1);S.L.s
 $('dbk').onclick=()=>{const l=S.L[sel],b=l.x>W*.25&&l.x<W*.75;l.x=b?0:W/2;commit();turnTo(b?Math.PI:0)};
 $('dfill').onclick=()=>{const l=S.L.splice(sel,1)[0],[w,h]=size(l);l.s=Math.max(W/w,H/h);l.r=0;l.x=W/2;l.y=H/2;S.L.unshift(l);sel=0;commit()};
 $('dlist').onclick=e=>{const b=e.target.closest('button');if(b){sel=+b.dataset.i;ui();redraw(false)}};
-const nm=l=>l.t=='txt'?`“${(l.text||'Empty text').replace(/\n/g,' ').slice(0,16)}”`:l.t=='img'?'Photo':STK[l.k][0];
+const nm=l=>l.t=='txt'?`“${(l.text||'Empty text').replace(/\n/g,' ').slice(0,18).trim()}”`:l.t=='img'?'Photo':STK[l.k][0];
 const names=()=>{const L=$('dlist');L.replaceChildren(...S.L.map((l,i)=>{const b=document.createElement('button');b.type='button';b.dataset.i=i;b.textContent=nm(l);b.setAttribute('aria-pressed',i==sel);return b}));$('dnone').hidden=S.L.length>0};
 const sync=()=>{const l=S.L[sel];if(l){$('dsize').value=Math.log(l.s)/Math.log(1.05);$('drot').value=Math.round(l.r*180/Math.PI);warn()}};
 const blurry=l=>l.t=='img'&&imgs[l.i]&&imgs[l.i].w/(400*l.s/200)<150;
-const over=l=>{if(l.t!='txt')return false;const[w,h]=size(l),q=(Math.abs(Math.sin(l.r))*w+Math.abs(Math.cos(l.r))*(h-40))*l.s/2;return l.y-q<SAFE||l.y+q>H-SAFE};
-const warn=()=>{const l=S.L[sel],b=S.L.some(blurry),o=S.L.some(over);$('dwarn').textContent=l&&blurry(l)?'This photo may print blurry at this size. Make it smaller or use a larger picture.':l&&over(l)?'This text is outside the dashed line and could be cut off.':l&&l.t=='txt'&&size(l)[0]*l.s>W*.42?"These words wrap around the sides, so they can't all be seen from the front.":b?'One of your photos may print blurry.':o?'Some text is outside the dashed line and could be cut off.':'';$('dwarn').hidden=!$('dwarn').textContent};
+const over=l=>{if(l.t!='txt')return false;const[w,h]=size(l),s=Math.abs(Math.sin(l.r)),c=Math.abs(Math.cos(l.r)),q=(s*w+c*(h-40))*l.s/2,p=(c*(w-30)+s*h)*l.s/2;return l.y-q<SAFE||l.y+q>H-SAFE||!it().wrap&&(l.x-p<SAFE||l.x+p>W-SAFE)};
+const warn=()=>{const l=S.L[sel],b=S.L.some(blurry),o=S.L.some(over);$('dwarn').textContent=l&&blurry(l)?'This photo may print blurry at this size. Make it smaller or use a larger picture.':l&&over(l)?'This text is outside the dashed line and could be cut off.':l&&it().wrap&&l.t=='txt'&&size(l)[0]*l.s>W*.42?"These words wrap around the sides, so they can't all be seen from the front.":b?'One of your photos may print blurry.':o?'Some text is outside the dashed line and could be cut off.':'';$('dwarn').hidden=!$('dwarn').textContent};
 const ui=()=>{const l=S.L[sel];names();$('dedit').hidden=!l;
  for(const b of $('dbgs').children)b.setAttribute('aria-pressed',b.dataset.bg==S.bg);$('dbc').innerHTML=sw(S.bg=='plain'?S.bc:'','bc');
  $('dundo').disabled=at<1;$('dredo').disabled=at>=hist.length-1;
- if(l){$('dtx').hidden=l.t!='txt';$('dcol').hidden=l.t=='img';$('dfill').hidden=l.t!='img';if(l.t=='txt'){if($('dtext').value!=l.text)$('dtext').value=l.text;$('dout').checked=!!l.o;$('dfonts').innerHTML=FONT.map((f,i)=>`<button type="button" data-f="${i}" aria-pressed="${i==l.f}" style="font-family:'${f[0]}'">${f[1]}</button>`).join('')}if(l.t!='img')$('dlc').innerHTML=sw(l.c,'lc');$('dbk').textContent=l.x>W*.25&&l.x<W*.75?'Move to back':'Move to front';sync()}warn()};
+ if(l){$('dtx').hidden=l.t!='txt';$('dcol').hidden=l.t=='img';$('dfill').hidden=l.t!='img';if(l.t=='txt'){if($('dtext').value!=l.text)$('dtext').value=l.text;$('dout').checked=!!l.o;$('dfonts').innerHTML=FONT.map((f,i)=>`<button type="button" data-f="${i}" aria-pressed="${i==l.f}" style="font-family:'${f[0]}'">${f[1]}</button>`).join('')}if(l.t!='img')$('dlc').innerHTML=sw(l.c,'lc');$('dbk').hidden=!it().wrap;$('dbk').textContent=l.x>W*.25&&l.x<W*.75?'Move to back':'Move to front';sync()}warn()};
 for(const b of document.querySelectorAll('#dview button'))b.onclick=()=>{box.dataset.v=b.dataset.v;for(const o of document.querySelectorAll('#dview button'))o.setAttribute('aria-pressed',o==b);redraw(false)};
 
 /* ---------- finish: print file and bag ---------- */
@@ -151,12 +165,26 @@ const crc=b=>{let c=~0>>>0;for(const x of b)c=crcT[(c^x)&255]^c>>>8;return(~c)>>
 // writes the print resolution into the PNG, so it opens at its real size
 const withDpi=async blob=>{const b=new Uint8Array(await blob.arrayBuffer()),k=new Uint8Array(21),v=new DataView(k.buffer),m=Math.round(DPI/.0254);v.setUint32(0,9);k.set([112,72,89,115],4);v.setUint32(8,m);v.setUint32(12,m);k[16]=1;v.setUint32(17,crc(k.subarray(4,17)));return new Blob([b.subarray(0,33),k,b.subarray(33)],{type:'image/png'})};
 $('dsave').hidden=!!window.claude;
-$('dsave').onclick=async()=>{const c=mk(Math.round(WRAP_IN[0]*DPI),Math.round(WRAP_IN[1]*DPI));art(c.getContext('2d'),c.width/W);const b=await withDpi(await new Promise(r=>c.toBlob(r,'image/png'))),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='my-tumbler-design.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);note('Print file saved to your device')};
-$('dform').onsubmit=e=>{e.preventDefault();cancelAnimationFrame(spin);const r=rot;rot=0;art(tc,tex.width/W);drawCup();const c=mk(160,160),q=c.getContext('2d');q.fillStyle='#d5ecff';q.fillRect(0,0,160,160);q.drawImage(cup,40,4,80,149);rot=r;redraw();window.EV.add({id:'tumbler',t:'20oz tumbler, your design',p:PRICE,c:'#0a78e3',img:c.toDataURL('image/jpeg',.85)});$('dok').checked=false};
+$('dsave').onclick=async()=>{const c=mk(Math.round(it().inches[0]*DPI),Math.round(it().inches[1]*DPI));art(c.getContext('2d'),c.width/W);const b=await withDpi(await new Promise(r=>c.toBlob(r,'image/png'))),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`my-${M=='pad'?'mousepad':'tumbler'}-design.png`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);note('Print file saved to your device')};
+$('dform').onsubmit=e=>{e.preventDefault();cancelAnimationFrame(spin);const r=rot;rot=0;art(tc,tex.width/W);drawCup();const c=mk(160,160),q=c.getContext('2d');q.fillStyle='#d5ecff';q.fillRect(0,0,160,160);if(M=='pad')q.drawImage(cup,3,9,154,142);else q.drawImage(cup,40,4,80,149);rot=r;redraw();window.EV.add({id:M,t:it().name+', your design',p:it().price,c:'#0a78e3',img:c.toDataURL('image/jpeg',.85)});$('dok').checked=false};
+
+/* ---------- switching between items ---------- */
+const measure=k=>{M=k;W=it().inches[0]*200;H=it().inches[1]*200};
+const use=k=>{if(S){store();saved[M]={S,hist,at}}measure(k);tex.height=Math.round(tex.width*H/W);[CW,CH]=it().view;rot=0;sel=-1;cancelAnimationFrame(spin);
+ const o=saved[k];if(o.hist)({S,hist,at}=o);else{S=o.S;hist=[copy(S)];at=0}
+ box.dataset.m=k;flat.style.aspectRatio=W+'/'+H;cup.style.aspectRatio=CW+'/'+CH;$('dtitle').textContent=it().title;$('dintro').textContent=it().intro;
+ $('dmarks').hidden=!guides||!it().wrap;$('dturn').hidden=!it().wrap;$('dmouse').hidden=it().wrap;$('dadd').textContent=`Add to bag, GY$${it().price.toLocaleString('en-US')}`;
+ $('dbest').textContent=`${it().inches.map(v=>Math.round(v*DPI)).join(' by ')} pixels`;$('dcupv').textContent=it().wrap?'On the tumbler':'On the desk';
+ cup.setAttribute('aria-label',it().wrap?'Your design on a tumbler. Drag or use the arrow keys to turn it':'Your design on a mousepad');
+ for(const b of document.querySelectorAll('#ditem button'))b.setAttribute('aria-pressed',b.dataset.m==k);thumbs();ui();redraw()};
+for(const b of document.querySelectorAll('#ditem button'))b.onclick=()=>b.dataset.m!=M&&use(b.dataset.m);
+// any link to #design can carry data-item to open the right one
+document.addEventListener('click',e=>{const a=e.target.closest('a[data-item]');if(a&&ITEMS[a.dataset.item]&&a.dataset.item!=M)use(a.dataset.item)});
+addEventListener('pagehide',store);
 
 /* ---------- start ---------- */
-const go=async()=>{try{const d=JSON.parse(localStorage.getItem(KEY));if(d?.S?.L&&BG[d.S.bg]){await Promise.all(Object.entries(d.I||{}).map(([i,s])=>load(s,i).catch(()=>{})));S=d.S;S.L=S.L.filter(l=>l.t!='img'||imgs[l.i])}}catch{}
- tabs();commit();const ro=new ResizeObserver(()=>redraw(false));ro.observe(flat);
+const go=async()=>{for(const k in ITEMS){measure(k);let s=starter(k);try{const d=JSON.parse(localStorage.getItem(it().key));if(d?.S?.L&&BG[d.S.bg]){await Promise.all(Object.entries(d.I||{}).map(([i,q])=>load(q,i).catch(()=>{})));s=d.S;s.L=s.L.filter(l=>l.t!='img'||imgs[l.i])}}catch{}saved[k]={S:s}}
+ tabs();use('tumbler');const ro=new ResizeObserver(()=>redraw(false));ro.observe(flat);
  Promise.all(FONT.map(f=>document.fonts.load(`${f[2]} 40px "${f[0]}"`))).then(()=>{ui();redraw()}).catch(()=>{})};
 go();
 }

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Ellie's Ville | Custom gifts in Guyana</title>
 <meta name="description" content="Custom tumblers, T-shirts, keychains, puzzles and more, designed for you in Guyana. Order on WhatsApp, approve your artwork, then pay.">
-<!-- When elliesville.com is connected, change the two web addresses below to https://elliesville.com/ -->
+<!-- When elliesville.com is connected, change every daoddoneout.github.io address near the top of this file to https://elliesville.com/ -->
 <meta property="og:url" content="https://daoddoneout.github.io/ellies-ville/"><meta property="og:image" content="https://daoddoneout.github.io/ellies-ville/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Ellie's Ville storefront with palm trees and flowers">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Ellie's Ville"><meta property="og:title" content="Ellie's Ville | Custom gifts in Guyana"><meta property="og:description" content="Custom tumblers, T-shirts, keychains, puzzles and more, designed for you in Guyana. Order on WhatsApp, approve your artwork, then pay."><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
@@ -24,7 +24,13 @@ button:hover,.btn:hover{background:#b30f66}.alt{background:var(--card);color:var
 input,select,textarea{font:16px "Nunito Sans",sans-serif;width:100%;min-height:46px;padding:10px 14px;border:2px solid var(--field);border-radius:12px;background:var(--card);color:var(--ink)}label{font-weight:700;display:grid;gap:6px}
 .note{font-size:14px;color:var(--mut)}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
-</style><meta name="theme-color" content="#ffffff"><script>try{if(localStorage.getItem("ev-theme")=="dark"){document.documentElement.dataset.theme="dark";document.querySelector("[name=theme-color]").content="#0e1a38"}}catch{}</script></head><body>
+</style><meta name="theme-color" content="#ffffff"><script>
+// Night runs from 6pm to 6am on the visitor's own clock. A choice made with the switch holds until the next 6am or 6pm
+var EV={key:'ev-mode',auto:function(d){var h=(d||new Date()).getHours();return h<6||h>=18},
+next:function(){var d=new Date(),h=d.getHours();d.setHours(h<6?6:h<18?18:30,0,0,0);return+d},
+apply:function(){var n=EV.auto();try{var s=JSON.parse(localStorage.getItem(EV.key));if(s&&s.until>Date.now())n=s.night}catch(e){}
+if(n)document.documentElement.dataset.theme='dark';else delete document.documentElement.dataset.theme;document.querySelector('[name=theme-color]').content=n?'#0e1a38':'#ffffff'}};EV.apply()</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Store", "name": "Ellie's Ville", "description": "Custom gifts, designed for you in Guyana.", "url": "https://daoddoneout.github.io/ellies-ville/", "image": "https://daoddoneout.github.io/ellies-ville/share.jpg", "logo": "https://daoddoneout.github.io/ellies-ville/logo.png", "telephone": "+592-649-7207", "email": "elliesville@gmail.com", "address": {"@type": "PostalAddress", "addressLocality": "Diamond", "addressCountry": "GY"}, "openingHoursSpecification": {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "08:00", "closes": "16:00"}, "currenciesAccepted": "GYD", "paymentAccepted": "MMG, bank transfer, cash", "sameAs": ["https://www.tiktok.com/@ellies.ville"]}</script></head><body>
 
 <style>
 header{position:sticky;top:0;z-index:8;background:var(--page);display:flex;align-items:center;gap:10px;min-height:64px;padding:8px max(16px,calc((100vw - 1200px)/2));box-shadow:0 1px 0 var(--line)}
@@ -144,6 +150,7 @@ header{position:sticky;top:0;z-index:8;background:var(--page);display:flex;align
 .card{background:var(--card);border-radius:24px;padding:22px;display:grid;gap:18px}#sum{position:sticky;top:84px}
 #list{list-style:none;padding:0;margin:0}#list li{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:10px 12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}#list li:first-child{padding-top:0}#list svg{width:64px;height:64px;border-radius:12px}#list .m{font-size:14px;color:var(--mut)}
 #list select{min-height:44px;width:auto;padding:4px 10px;margin-top:6px}.qty{display:flex;align-items:center;gap:4px}.qty b{min-width:22px;text-align:center}.qty button{width:44px;min-height:44px;padding:0;font-size:22px;background:var(--blush);color:var(--ink)}.qty button:hover{background:var(--blush2)}
+.hrs::before{content:"";display:inline-block;width:10px;height:10px;margin-right:8px;border-radius:50%;background:#e0902b}.hrs.on::before{background:#1f9d61}#list .wd{grid-column:1/-1;font-size:15px}#list textarea{min-height:52px;margin-top:4px}#sent{display:grid;gap:12px;background:var(--blush);border-radius:18px;padding:16px}#sent .alt{justify-self:start}
 #tots{display:grid;gap:6px}#tots div{display:flex;justify-content:space-between;gap:12px}#tots div:last-child{font-size:20px;font-weight:700}
 #of fieldset{display:grid;gap:8px;border:0;padding:0;margin:0}#of legend{font-weight:700;padding:0;margin-bottom:8px}#of legend .opt{font-weight:400}.pick{display:flex;flex-wrap:wrap;gap:8px}.pick label{display:flex;gap:10px;align-items:center;font-weight:600;line-height:1.3;padding-block:8px!important;background:var(--blush);border-radius:24px;padding:0 16px;min-height:44px;cursor:pointer}.pick label:has(:checked){background:var(--deep);color:#fff}.pick input{flex:none;width:18px;height:18px;min-height:0;margin:0;accent-color:var(--pink)}
 #greet{transition:opacity .25s}.ordering #greet{opacity:0;visibility:hidden}#soon{background:#fff0c9;color:#14264a;border-radius:12px;padding:10px 14px;font-weight:600}#send{min-height:54px;font-size:18px}.opt{font-weight:400;color:var(--mut)}[hidden]{display:none!important}
@@ -151,18 +158,18 @@ header{position:sticky;top:0;z-index:8;background:var(--page);display:flex;align
 <section class="band" id="order"><h2>Start your order</h2><p class="lead">Fill this in and we'll put it in a WhatsApp message for you. Then add your photos in the chat and press send.</p>
 <form id="of" novalidate><div class="card" id="sum"><h3>Your items</h3><ul id="list"></ul><label for="more">Add an item<select id="more"></select></label><div id="tots"></div><p class="note">You don't pay now. We confirm the total with you, and you pay after you approve the artwork.</p></div>
 <div class="card"><label for="cn">Your name<input id="cn" autocomplete="name"></label>
-<label for="cw">Names, words or dates to print<textarea id="cw" rows="3" placeholder="Happy 60th Birthday, Aunty Pam"></textarea></label>
 <label for="cb"><span>Background color you'd like <span class="opt">(optional)</span></span><input id="cb" placeholder="Soft pink and gold"></label>
 <fieldset><legend>Leave these out <span class="opt">(optional)</span></legend><div class="pick" id="no"></div><label for="cx" class="opt" style="margin-top:4px">Anything else you don't like<input id="cx"></label></fieldset>
 <label for="cd"><span>Date you need it <span class="opt">(optional)</span></span><input id="cd" type="date"></label><p id="soon" role="status" hidden></p>
 <fieldset><legend>How will you get it?</legend><div class="pick"><label><input type="radio" name="get" value="pick" checked>Pick up in Diamond</label><label><input type="radio" name="get" value="send">Delivery to Smart Aid Pharmacy, Kitty, GY$1,000</label></div></fieldset>
 <fieldset><legend>How would you like to pay?</legend><div class="pick"><label><input type="radio" name="pay" value="MMG" checked>MMG</label><label><input type="radio" name="pay" value="Bank transfer">Bank transfer</label><label><input type="radio" name="pay" value="Cash">Cash</label></div></fieldset>
-<p class="note">Please check names, dates and spelling before you send.</p><a class="btn" id="send" href="#order" target="_blank" rel="noopener">Send order on WhatsApp</a><button type="button" class="alt" id="copy" style="background:var(--blush)">Copy my order instead</button></div></form></section>
+<p class="note">Please check names, dates and spelling before you send.</p><a class="btn" id="send" href="#order" target="_blank" rel="noopener">Send order on WhatsApp</a><button type="button" class="alt" id="copy" style="background:var(--blush)">Copy my order instead</button><p class="note hrs">Monday to Friday, 8am to 4pm</p>
+<div id="sent" role="status" hidden><p><b>Your order is ready in WhatsApp.</b> Press send there, then add your photos in the chat. You only need to send it once.</p><button type="button" class="alt" id="again">Start a new order</button></div></div></form></section>
 <section class="band" id="about"><h2>Welcome to the Ville</h2><div><p>Ellie's Ville is a gift shop for every age. We customize products, sell ready-made items and put together gift packages.</p><p>Tell us who it's for, and we'll help you make it theirs.</p></div></section>
 
 <style>
 footer{background:var(--foot);color:#fff}
-.cta{position:relative;background:var(--air);color:var(--ink);text-align:center;padding:clamp(44px,6vw,72px) 16px 190px;overflow:hidden}.cta>:is(h2,p,.go){position:relative;z-index:2}.cta p{margin:12px auto 20px;font-size:18px}
+.cta{position:relative;background:var(--air);color:var(--ink);text-align:center;padding:clamp(44px,6vw,72px) 16px 190px;overflow:hidden}.cta>:is(h2,p,.go){position:relative;z-index:2}.cta p{margin:12px auto 20px;font-size:18px}.cta .hrs{margin:18px auto 0;font-size:16px;font-weight:600}
 #hedge{position:absolute;left:50%;bottom:-1px;width:2400px;max-width:none;height:210px;translate:-50% 0;overflow:visible}#hedge .ft{fill:var(--foot)}
 .cols{display:grid;grid-template-columns:1.25fr .8fr .8fr 1.15fr 1.1fr;gap:36px 32px;padding:44px max(16px,calc((100vw - 1200px)/2)) 40px}
 .cols h3{font-size:19px;margin-bottom:10px}.cols a{display:flex;align-items:center;min-height:44px;color:#dbe7ff;text-decoration:none;overflow-wrap:anywhere}.cols a:hover{color:#ff8cc4;text-decoration:underline;text-underline-offset:4px}.cols p{color:#c9d6ee}.cols dl{margin:0;display:grid;gap:10px;padding-top:9px}.cols dt{font-size:14px;color:#a9bbdf}.cols dd{margin:0;color:#fff;font-weight:600}
@@ -174,7 +181,7 @@ dialog{border:0;padding:24px;width:min(420px,100vw);max-width:none;height:100dvh
 #toast{position:fixed;left:50%;bottom:20px;translate:-50% 0;background:#14264a;color:#fff;border-radius:99px;padding:12px 22px;font-weight:700;z-index:9;width:max-content;max-width:calc(100vw - 32px)}#toast:empty{display:none}
 </style>
 </main>
-<footer id="contact"><div class="cta"><h2>Have a gift in mind?</h2><p>Tell us who it's for, and we'll help you choose.</p><div class="go"><a class="btn" href="https://wa.me/5926497207?text=Hi%20Ellie%27s%20Ville%21%20I%27d%20like%20help%20choosing%20a%20gift." target="_blank" rel="noopener">Chat on WhatsApp</a><a class="btn alt" href="#order">Start an order</a></div>
+<footer id="contact"><div class="cta"><h2>Have a gift in mind?</h2><p>Tell us who it's for, and we'll help you choose.</p><div class="go"><a class="btn" href="https://wa.me/5926497207?text=Hi%20Ellie%27s%20Ville%21%20I%27d%20like%20help%20choosing%20a%20gift." target="_blank" rel="noopener">Chat on WhatsApp</a><a class="btn alt" href="#order">Start an order</a></div><p class="hrs">Monday to Friday, 8am to 4pm</p>
 <svg id="hedge" class="vl" viewBox="0 0 2400 210" aria-hidden="true"></svg><div class="wings" id="w2" aria-hidden="true"></div></div>
 <div class="cols"><div class="brand"><img src="logo.png" alt="Ellie's Ville, custom creations and more" width="440" height="440"><p>Custom gifts, designed for you in Guyana.</p><ul class="pays" aria-label="Ways to pay"><li>MMG</li><li>Bank transfer</li><li>Cash</li></ul></div>
 <nav aria-label="Shop"><h3>Shop</h3><a href="#shop" data-cat="Drinkware">Drinkware</a><a href="#shop" data-cat="Wear and carry">Wear and carry</a><a href="#shop" data-cat="Home and desk">Home and desk</a><a href="#shop" data-cat="Packages">Gift packages</a></nav>
@@ -193,7 +200,7 @@ dialog{border:0;padding:24px;width:min(420px,100vw);max-width:none;height:100dvh
 @keyframes pop{from{scale:.6;opacity:0}}
 #ask{position:absolute;right:80px;bottom:12px;min-height:44px;padding:0 16px;background:var(--card);color:var(--ink);white-space:nowrap;box-shadow:0 6px 20px #14264a40;transform-origin:100% 50%;animation:pop .4s cubic-bezier(.3,1.5,.5,1)}#ask:hover{background:var(--blush)}#ask::after{content:"";position:absolute;right:-4px;top:50%;width:12px;height:12px;margin-top:-6px;background:inherit;rotate:45deg;border-radius:2px}#toast{bottom:98px}
 </style>
-<aside id="greet" aria-label="Welcome and chat"><div id="hi" hidden><button id="hx" aria-label="Close greeting">&times;</button><svg class="lisa" viewBox="0 0 1250 969" role="img" aria-label="Cartoon shopkeeper waving and holding a gift"></svg><p>Welcome to Ellie's Ville! Looking for a gift?</p><a class="btn" href="#shop">Shop gifts</a><a class="btn alt" href="#order">Start an order</a><a class="btn alt" href="https://wa.me/5926497207?text=Hi%20Ellie%27s%20Ville%21%20I%27d%20like%20help%20choosing%20a%20gift." target="_blank" rel="noopener">Chat on WhatsApp</a><span class="note" style="text-align:center">Monday to Friday, 8am to 4pm</span></div>
+<aside id="greet" aria-label="Welcome and chat"><div id="hi" hidden><button id="hx" aria-label="Close greeting">&times;</button><svg class="lisa" viewBox="0 0 1250 969" role="img" aria-label="Cartoon shopkeeper waving and holding a gift"></svg><p>Welcome to Ellie's Ville! Looking for a gift?</p><a class="btn" href="#shop">Shop gifts</a><a class="btn alt" href="#order">Start an order</a><a class="btn alt" href="https://wa.me/5926497207?text=Hi%20Ellie%27s%20Ville%21%20I%27d%20like%20help%20choosing%20a%20gift." target="_blank" rel="noopener">Chat on WhatsApp</a><span class="note hrs" style="text-align:center">Monday to Friday, 8am to 4pm</span></div>
 <button type="button" id="ask" hidden>Need help?</button>
 <button id="fab" aria-label="Open greeting and chat" aria-expanded="false" aria-controls="hi"><svg class="lisa" viewBox="345 30 640 640" aria-hidden="true"></svg></button></aside>
 <dialog id="zoom" aria-label="Product photo"><img id="zi" alt=""><button type="button" class="alt">Close</button><a class="btn" id="zl" href="#order">Order one like this</a></dialog>
@@ -228,14 +235,20 @@ const pic=([f,a])=>`<button type="button" class="pic" data-pic="${f}" aria-label
 const act=(g,i)=>`<button data-i="${i}" aria-label="Add ${g[1]} to your order">Add to order</button>`;
 const grid=()=>$('grid').innerHTML=G.map((g,i)=>cat!='All'&&g[2]!=cat&&!(cat=='Packages'&&g[2]=='Custom')?'':`<article>${art(g[0],g[4],g[5])}<h3>${g[1]}</h3><span class="note">${g[6]||g[2]}</span><b>${g[3]?gy(g[3]):'Price on request'}</b>${act(g,i)}</article>`).join('');
 press($('cats'),[...['All',HD,DW,WC].map(c=>[c,c]),['Packages','Gift packages']],cat,v=>{cat=v;grid()});grid();
+// open or closed, always on Guyana time (UTC-4). Add days the shop is closed to OFF, like '2027-02-23'
+const OFF=[];
+const hours=()=>{const g=new Date(Date.now()-4*36e5),shut=d=>d.getUTCDay()%6==0||OFF.includes(d.toISOString().slice(0,10)),h=g.getUTCHours(),open=!shut(g)&&h>=8&&h<16;let t='Open now, until 4pm';
+if(!open){const d=new Date(g);let n=0;if(h>=8||shut(d))do{d.setUTCDate(d.getUTCDate()+1);n++}while(shut(d));t='Closed now. Message us anytime and we\'ll reply when we open '+(n==0?'today':n==1?'tomorrow':'on '+['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][d.getUTCDay()])+' at 8am.'}
+for(const e of document.querySelectorAll('.hrs')){if(e.textContent!=t)e.textContent=t;e.classList.toggle('on',open)}};hours();
 // menu, shop groups and night mode
 const tog=(b,o)=>b.setAttribute('aria-expanded',o),isOpen=b=>b.getAttribute('aria-expanded')=='true';
 const setMenu=o=>{tog($('mb'),o);$('mb').setAttribute('aria-label',o?'Close menu':'Menu');$('menu').classList.toggle('open',o);if(!o)setSub(false)},setSub=o=>{tog($('sb'),o);$('sl').hidden=!o};
 $('mb').onclick=()=>setMenu(!isOpen($('mb')));$('sb').onclick=()=>setSub(!isOpen($('sb')));
 document.addEventListener('click',e=>{const a=e.target.closest('[data-cat]');if(a)$('cats').querySelector(`[data-v="${a.dataset.cat}"]`).click();if(e.target.closest('#menu a')||!e.target.closest('header'))setMenu(false);else if(!e.target.closest('.sub'))setSub(false)});
 document.addEventListener('keydown',e=>{if(e.key=='Escape'&&(isOpen($('mb'))||isOpen($('sb')))){const b=isOpen($('mb'))?$('mb'):$('sb');setMenu(false);b.focus()}});
-const root=document.documentElement,night=()=>root.dataset.theme=='dark',mark=()=>{$('theme').setAttribute('aria-pressed',night());$('theme').querySelector('span').textContent=night()?'Night mode is on':'Night mode';document.querySelector('[name=theme-color]').content=night()?'#0e1a38':'#ffffff'};
-$('theme').onclick=()=>{if(night())delete root.dataset.theme;else root.dataset.theme='dark';try{localStorage.setItem('ev-theme',night()?'dark':'light')}catch{}mark()};mark();
+const root=document.documentElement,night=()=>root.dataset.theme=='dark',mark=()=>{$('theme').setAttribute('aria-pressed',night());$('theme').querySelector('span').textContent=night()?'Night mode is on':'Night mode'};
+$('theme').onclick=()=>{const n=!night();try{localStorage.setItem(EV.key,JSON.stringify({night:n,until:EV.next()}))}catch{}EV.apply();if(night()!=n){if(n)root.dataset.theme='dark';else delete root.dataset.theme}mark()};mark();
+const tick=()=>{EV.apply();mark();hours()};setInterval(tick,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()});
 // butterflies: they wander in curves and sometimes rest on the flowers. To use your own wings, swap WING (one right-side wing)
 const WING='<path d="M21 15C24 2 38 0 38 9c0 7-10 9-17 8z" fill="F1"/><path d="M21 17c8 0 13 4 11 9-3 5-10-1-11-9z" fill="F2"/><circle cx="32" cy="8" r="2" fill="#fff" opacity=".8"/>';
 const flock=(box,n,free,spots,keep=()=>[])=>{const el=$(box),still=matchMedia('(prefers-reduced-motion:reduce)').matches,rnd=(a,b)=>a+Math.random()*(b-a),pick=a=>a[Math.random()*a.length|0];let on=false,last=0,run=0;
@@ -253,7 +266,7 @@ const small=innerWidth<760,ri=(a,b)=>a+Math.random()*(b-a);
 // keep them beside the headline on wide screens and over the villa on phones, so they stay off the words
 const heroBox=()=>{const h=$('w1').getBoundingClientRect(),v=$('villa').getBoundingClientRect();return{w:h.width,x:v.left-h.left,y:v.top-h.top,k:v.height/620}};
 flock('w1',small?3:6,()=>{const o=heroBox();if(small||Math.random()<.5)return[ri(20,o.w-20),ri(o.y+6,o.y+300*o.k)];const m=o.w*.24;return[Math.random()<.5?ri(24,m):ri(o.w-m,o.w-24),ri(40,o.y+120)]},()=>{const o=heroBox();return[[462,210],[458,292],[742,206],[746,296],[150,262],[1052,300],[486,508],[714,508],[130,506],[1072,506]].map(([x,y])=>[o.x+x*o.k,o.y+y*o.k]).filter(q=>q[0]>16&&q[0]<o.w-16)},()=>{const o=heroBox(),c=o.x+600*o.k;return[[c,o.y+192*o.k,112*o.k+13],[c,o.y+455*o.k,78*o.k+13]]});
-flock('w2',small?2:4,()=>{const b=$('w2').getBoundingClientRect(),m=b.width*.24;return small||Math.random()<.5?[ri(20,b.width-20),ri(b.height-165,b.height-70)]:[Math.random()<.5?ri(24,m):ri(b.width-m,b.width-24),ri(30,b.height-80)]},()=>{const b=$('w2').getBoundingClientRect();return[.12,.3,.46,.68,.88].map(x=>[b.width*x,b.height-46])});
+flock('w2',small?2:4,()=>{const b=$('w2').getBoundingClientRect(),m=b.width*.24;return small||Math.random()<.5?[ri(20,b.width-20),ri(b.height-125,b.height-60)]:[Math.random()<.5?ri(24,m):ri(b.width-m,b.width-24),ri(30,b.height-80)]},()=>{const b=$('w2').getBoundingClientRect();return[.12,.3,.46,.68,.88].map(x=>[b.width*x,b.height-46])});
 let tm;const say=t=>{$('toast').textContent=t;clearTimeout(tm);tm=setTimeout(()=>$('toast').textContent='',2600)};
 // ---------- the order ----------
 const FEE=1000,SHOP='5926497207',SIZES=['Medium','Large','XL'],NO=['Florals','Pearls','Glitter','Butterflies','Hearts'];
@@ -262,11 +275,12 @@ const total=()=>bag.reduce((s,b)=>s+item(b.id)[3]*b.q,0),ask=()=>bag.some(b=>!it
 $('no').innerHTML=NO.map(x=>`<label><input type="checkbox" value="${x}">${x}</label>`).join('');
 $('more').innerHTML='<option value="">Choose from the shop</option>'+G.map(g=>`<option value="${g[0]}">${g[1]}${g[3]?', '+gy(g[3]):''}</option>`).join('');
 const draw=()=>{const n=bag.reduce((s,b)=>s+b.q,0);$('n').textContent=n;
-$('list').innerHTML=bag.map((b,i)=>{const g=item(b.id);return`<li>${art(g[0],g[4],g[5])}<div><b>${g[1]}</b><br>${g[3]?gy(g[3]):'Price on request'}${b.like?`<br><span class="m">Like: ${esc(b.like)}</span>`:''}${b.id=='tee'?`<br><select id="sz${i}" data-i="${i}" aria-label="T-shirt size">${SIZES.map(s=>`<option${s==b.size?' selected':''}>${s}</option>`).join('')}</select>`:''}</div><div class="qty"><button type="button" data-q="-1" data-i="${i}" aria-label="${b.q>1?'One less':'Remove'} ${g[1]}">&minus;</button><b>${b.q}</b><button type="button" data-q="1" data-i="${i}" aria-label="One more ${g[1]}">+</button></div></li>`}).join('')||'<li style="display:block">Nothing here yet. Add an item to begin.</li>';
+$('list').innerHTML=bag.map((b,i)=>{const g=item(b.id);return`<li>${art(g[0],g[4],g[5])}<div><b>${g[1]}</b><br>${g[3]?gy(g[3]):'Price on request'}${b.like?`<br><span class="m">Like: ${esc(b.like)}</span>`:''}${b.id=='tee'?`<br><select id="sz${i}" data-i="${i}" aria-label="T-shirt size">${SIZES.map(s=>`<option${s==b.size?' selected':''}>${s}</option>`).join('')}</select>`:''}</div><div class="qty"><button type="button" data-q="-1" data-i="${i}" aria-label="${b.q>1?'One less':'Remove'} ${g[1]}">&minus;</button><b>${b.q}</b><button type="button" data-q="1" data-i="${i}" aria-label="One more ${g[1]}">+</button></div><label class="wd" for="wd${i}">${b.id=='else'||b.id=='box'?'Tell us your idea':b.q>1?`Names, words or dates for these ${b.q}`:'Names, words or dates to print'}<textarea id="wd${i}" data-w="${i}" rows="${Math.min(4,Math.max(1,b.q))}" placeholder="${b.q>1?'One per line if they are different':'Happy 60th Birthday, Aunty Pam'}">${esc(b.words||'')}</textarea></label></li>`}).join('')||'<li style="display:block">Nothing here yet. Add an item to begin.</li>';
 const d=val('get')=='send'?FEE:0;$('tots').innerHTML=bag.length?`<div><span>Items</span><span>${gy(total())}</span></div>${d?`<div><span>Delivery to Kitty</span><span>${gy(d)}</span></div>`:''}${ask()?'<div><span>Items priced on request</span><span>We will confirm</span></div>':''}<div><span>${ask()?'Total so far':'Total'}</span><span>${gy(total()+d)}</span></div>`:'';save()};
 const add=(id,like)=>{const o=bag.find(b=>b.id==id&&(b.like||'')==(like||'')&&id!='tee');o?o.q++:bag.push({id,q:1,...(like?{like}:{}),...(id=='tee'?{size:'Large'}:{})});draw();say(item(id)[1]+' added to your order')};
 $('list').onclick=e=>{const b=e.target.closest('[data-q]');if(b){const o=bag[b.dataset.i];o.q+=+b.dataset.q;if(o.q<1)bag.splice(b.dataset.i,1);draw()}};
 $('list').onchange=e=>{if(e.target.dataset.i){bag[e.target.dataset.i].size=e.target.value;save()}};
+$('list').oninput=e=>{if(e.target.dataset.w)bag[e.target.dataset.w].words=e.target.value};
 $('more').onchange=e=>{if(e.target.value)add(e.target.value);e.target.value=''};
 // dates: shop days are Monday to Friday, and orders usually take 2 of them
 const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');$('cd').min=iso(new Date());
@@ -274,12 +288,14 @@ const nice=s=>{const[y,m,d]=s.split('-');return new Date(y,m-1,d).toLocaleDateSt
 const rush=()=>{const s=$('cd').value;if(!s)return'';const[y,m,q]=s.split('-'),end=new Date(y,m-1,q),d=new Date();d.setHours(0,0,0,0);if(end<d)return'That date has passed. Please pick another.';let n=0;while(d<end){d.setDate(d.getDate()+1);if(d.getDay()%6)n++}return[n<2?'That may need an urgent order. We will confirm if it can be done and the extra fee.':'',end.getDay()%6?'':'We are closed on weekends, so plan to collect it on the Friday before.'].filter(Boolean).join(' ')};
 const when=()=>{const x=rush();$('soon').textContent=x;$('soon').hidden=!x};
 const text=()=>{const v=i=>$(i).value.trim(),no=[...document.querySelectorAll('#no :checked')].map(x=>x.value),d=val('get')=='send',L=[];if(v('cx'))no.push(v('cx'));
-L.push("Hi Ellie's Ville! I'd like to order:",'');for(const b of bag){const g=item(b.id);L.push(`- ${b.q} x ${g[1]}${b.size?` (${b.size})`:''}${g[3]?', '+gy(g[3]*b.q):', price on request'}${b.like?`. Like your ${b.like}`:''}`)}
-L.push('','Name: '+v('cn'));if(v('cw'))L.push('Words to print: '+v('cw'));if(v('cb'))L.push('Background color: '+v('cb'));if(no.length)L.push('Please leave out: '+no.join(', '));if(v('cd'))L.push('Needed by: '+nice(v('cd'))+(/urgent/.test(rush())?' (urgent?)':''));
+L.push("Hi Ellie's Ville! I'd like to order:",'');for(const b of bag){const g=item(b.id);L.push(`- ${b.q} x ${g[1]}${b.size?` (${b.size})`:''}${g[3]?', '+gy(g[3]*b.q):', price on request'}${b.like?`. Like your ${b.like}`:''}`);const w=(b.words||'').split('\n').map(x=>x.trim()).filter(Boolean);if(w.length)L.push((/^(else|box)$/.test(b.id)?'  Idea: ':'  Words: ')+w.join(' / '))}
+L.push('','Name: '+v('cn'));if(v('cb'))L.push('Background color: '+v('cb'));if(no.length)L.push('Please leave out: '+no.join(', '));if(v('cd'))L.push('Needed by: '+nice(v('cd'))+(/urgent/.test(rush())?' (urgent?)':''));
 L.push(d?'Delivery: Smart Aid Pharmacy, Kitty ('+gy(FEE)+')':'Pickup: Diamond','Paying by: '+val('pay'),(ask()?'Total so far: ':'Total: ')+gy(total()+(d?FEE:0)),'',"I'm sending my photos next.");return L.join('\n')};
 const ready=()=>{if(!bag.length){say('Add an item first');$('more').focus();return false}if(!$('cn').value.trim()){say('Please add your name');$('cn').focus();return false}if($('cd').value&&/passed/.test(rush())){say('Please pick a later date');$('cd').focus();return false}return true};
-$('send').onclick=e=>{if(!ready()){e.preventDefault();return}$('send').href=`https://wa.me/${SHOP}?text=${encodeURIComponent(text())}`;say('Now add your photos in the chat')};
-$('copy').onclick=async()=>{if(!ready())return;try{await navigator.clipboard.writeText(text());say('Order copied. Paste it in a message to 592-649-7207')}catch{say("Copying didn't work. Try the WhatsApp button")}};
+$('send').onclick=e=>{if(!ready()){e.preventDefault();return}$('send').href=`https://wa.me/${SHOP}?text=${encodeURIComponent(text())}`;done(true)};
+let sent=false;const done=o=>{sent=o;$('sent').hidden=!o;save()};
+$('again').onclick=()=>{bag=[];for(const i of['cb','cx','cd'])$(i).value='';for(const x of document.querySelectorAll('#no input'))x.checked=false;done(false);when();draw();say('Ready for a new order');$('order').scrollIntoView();$('more').focus({preventScroll:true})};
+$('copy').onclick=async()=>{if(!ready())return;try{await navigator.clipboard.writeText(text());say('Order copied. Paste it in a message to 592-649-7207');done(true)}catch{say("Copying didn't work. Try the WhatsApp button")}};
 $('of').onsubmit=e=>e.preventDefault();$('of').addEventListener('input',()=>{when();save()});for(const x of document.querySelectorAll('[name=get]'))x.onchange=draw;
 let seenPic=null;const zoom=f=>{const k=Object.keys(PH).find(k=>PH[k].some(p=>p[0]==f)),q=PH[k].find(p=>p[0]==f);seenPic=[k,q[1]];$('zi').src=`photos/${f}.webp`;$('zi').alt=q[1];$('zoom').showModal()};
 $('zl').onclick=()=>add(seenPic[0],seenPic[1].charAt(0).toLowerCase()+seenPic[1].slice(1));
@@ -300,9 +316,9 @@ document.addEventListener('keydown',e=>{if(e.key=='Escape'&&!$('hi').hidden&&!$(
 // the chat button steps aside while someone fills in the order
 const near=new IntersectionObserver(e=>document.body.classList.toggle('ordering',e[0].isIntersecting),{rootMargin:'-40% 0px -40% 0px'});near.observe($('order'));
 // keep entries when the page updates
-const F=['cn','cw','cb','cx','cd'],KEY='ev-order-1',hot=window.claude?.hot;let live=false;
-const state=()=>({bag,f:F.map(i=>$(i).value),no:[...document.querySelectorAll('#no :checked')].map(x=>x.value),get:val('get'),pay:val('pay')});
+const F=['cn','cb','cx','cd'],KEY='ev-order-2',hot=window.claude?.hot;let live=false;
+const state=()=>({bag,f:F.map(i=>$(i).value),no:[...document.querySelectorAll('#no :checked')].map(x=>x.value),get:val('get'),pay:val('pay'),sent});
 function save(){if(!live)return;try{localStorage.setItem(KEY,JSON.stringify(state()))}catch{}hot?.snapshot?.(state)}
-const start=d=>{if(!d?.f)try{d=JSON.parse(localStorage.getItem(KEY))}catch{}if(d?.f){bag=(d.bag||[]).filter(b=>item(b.id));F.forEach((i,k)=>$(i).value=d.f[k]||'');for(const x of document.querySelectorAll('#no input'))x.checked=(d.no||[]).includes(x.value);for(const n of['get','pay']){const x=[...document.querySelectorAll(`[name=${n}]`)].find(x=>x.value==d[n]);if(x)x.checked=true}}live=true;when();draw()};
+const start=d=>{if(!d?.f)try{d=JSON.parse(localStorage.getItem(KEY))}catch{}if(d?.f){bag=(d.bag||[]).filter(b=>item(b.id));F.forEach((i,k)=>$(i).value=d.f[k]||'');for(const x of document.querySelectorAll('#no input'))x.checked=(d.no||[]).includes(x.value);for(const n of['get','pay']){const x=[...document.querySelectorAll(`[name=${n}]`)].find(x=>x.value==d[n]);if(x)x.checked=true}if(d.sent){sent=true;$('sent').hidden=false}}live=true;when();draw()};
 hot?.ready?hot.ready(start):start(hot?.data);
 }</script></body></html>
